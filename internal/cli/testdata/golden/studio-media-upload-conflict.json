@@ -1,0 +1,83 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio media upload",
+  "ok": false,
+  "code": "api-error",
+  "kit_version": "1.2.3",
+  "data": {
+    "game_id": "4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5",
+    "applied": true,
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5/media",
+        "body": {
+          "screenshots": [
+            {
+              "id": "b956d51e-54d5-4b65-888e-9486c145530a",
+              "fileExt": "png",
+              "contentType": "image/png",
+              "displayOrder": 0
+            }
+          ]
+        },
+        "before": null,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5/media/complete",
+        "body": {
+          "mediaIds": [
+            "b956d51e-54d5-4b65-888e-9486c145530a"
+          ]
+        },
+        "before": null,
+        "status": 409
+      }
+    ],
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    },
+    "response": {
+      "status": 409,
+      "code": "upload_missing"
+    },
+    "files": [
+      {
+        "file": "press/shot.png",
+        "media_id": "b956d51e-54d5-4b65-888e-9486c145530a",
+        "status": "failed",
+        "sha256": "f02a830cf03a1cf756c0461481db682bc9254a5a399f847494d33850c3ff7156"
+      }
+    ],
+    "provenance": [
+      {
+        "schema": "haiven.dev/studio-provenance/v1",
+        "recorded_at": "2026-12-10T09:12:44Z",
+        "game_id": "4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5",
+        "media_kind": "screenshot",
+        "media_id": "b956d51e-54d5-4b65-888e-9486c145530a",
+        "status": "failed",
+        "file": "press/shot.png",
+        "sha256": "f02a830cf03a1cf756c0461481db682bc9254a5a399f847494d33850c3ff7156",
+        "source": "developer_disk",
+        "source_ref": "press/shot.png",
+        "consent_record": "",
+        "key_id": "6a0d8c7e-1b2f-4e3d-9a8b-7c6d5e4f3a21"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "api-http-error",
+      "severity": "error",
+      "message": "press/shot.png: failed",
+      "fix": "Read data.response for the API's own error code."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

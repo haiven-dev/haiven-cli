@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:haiven.dev:cli-data:studio-media-list:v1",
+  "anyOf": [
+    {
+      "type": "object",
+      "maxProperties": 0,
+      "description": "Empty object kept when the command fails before assigning data."
+    },
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "game_id": {
+              "type": "string"
+            },
+            "media": true,
+            "contract": {
+              "properties": {
+                "surface": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "required": [
+                "surface",
+                "revision",
+                "digest"
+              ]
+            },
+            "response": {
+              "properties": {
+                "status": {
+                  "type": "integer"
+                },
+                "code": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "required": [
+                "status",
+                "code"
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "game_id",
+            "media",
+            "contract"
+          ]
+        },
+        {
+          "properties": {
+            "contract": {
+              "properties": {
+                "surface": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "surface",
+                "revision",
+                "digest"
+              ]
+            },
+            "game_id": {
+              "type": "string"
+            },
+            "requests": {
+              "items": {
+                "properties": {
+                  "method": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "body": true,
+                  "before": true,
+                  "status": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "method",
+                  "path"
+                ]
+              },
+              "type": "array"
+            },
+            "response": {
+              "properties": {
+                "status": {
+                  "type": "integer"
+                },
+                "code": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "status",
+                "code"
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "contract"
+          ],
+          "description": "Contract identity, and the API status when a request was answered before a success payload existed."
+        }
+      ]
+    }
+  ],
+  "title": "haiven studio media list data",
+  "description": "Command payload, or an empty object when the command fails before it assigns data. An empty object is not a successful payload."
+}

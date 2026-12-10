@@ -12,7 +12,68 @@
         "usage": "haiven sdk demo build unity-bossroom|unreal-lyra --sdk-root path --sdk-revision commit --target linux64|win64|osx [--dest path] [--out path] [unity-bossroom: [--unity path] [--timeout seconds]] [unreal-lyra: [--engine path] [--content path] [--item code=item]... [--editor-only]]",
         "summary": "Build Boss Room or Lyra from a development SDK checkout. Use the native editor to build standalone demo checkouts.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "description": "Lyra project whose content is copied in",
+              "type": "string"
+            },
+            "demo": {
+              "description": "unity-bossroom or unreal-lyra",
+              "type": "string"
+            },
+            "dest": {
+              "description": "generated demo folder",
+              "type": "string"
+            },
+            "editor-only": {
+              "description": "compile LyraEditor without packaging a client",
+              "type": "boolean"
+            },
+            "engine": {
+              "description": "Unreal Engine root",
+              "type": "string"
+            },
+            "item": {
+              "description": "item entitlement mapping code=item",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "out": {
+              "description": "standalone output folder",
+              "type": "string"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the SDK checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "SDK checkout containing the demo",
+              "type": "string"
+            },
+            "target": {
+              "description": "linux64, win64 or osx",
+              "type": "string"
+            },
+            "unity": {
+              "description": "Unity editor executable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision",
+            "target"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk demo open",
@@ -20,7 +81,75 @@
         "usage": "haiven sdk demo open unity-bossroom|unreal-lyra|godot-demo --sdk-root path --sdk-revision commit [--no-editor] [unity-bossroom: [--unity path]] [unity-bossroom development checkout: --api-root path [--dest path] [--backend local-api|wsfixture|auto] [--oauth]] [unreal-lyra: [--engine path] [--dest path] [--content path] [--item code=item]...] [godot-demo: [--godot path]]",
         "summary": "Open a pinned Boss Room, Lyra, or Godot demo in its editor.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "api-root": {
+              "description": "source checkout for the local backend",
+              "type": "string"
+            },
+            "backend": {
+              "description": "local-api, wsfixture or auto",
+              "type": "string"
+            },
+            "content": {
+              "description": "Lyra project created from Fab",
+              "type": "string"
+            },
+            "demo": {
+              "description": "unity-bossroom, unreal-lyra or godot-demo",
+              "type": "string"
+            },
+            "dest": {
+              "description": "generated project folder",
+              "type": "string"
+            },
+            "engine": {
+              "description": "Unreal Engine root or editor",
+              "type": "string"
+            },
+            "godot": {
+              "description": "Godot editor executable",
+              "type": "string"
+            },
+            "item": {
+              "description": "item entitlement mapping code=item",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "no-editor": {
+              "description": "prepare the checkout without launching an editor",
+              "type": "boolean"
+            },
+            "oauth": {
+              "description": "use the local API's browser sign-in",
+              "type": "boolean"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "pinned demo or development SDK checkout",
+              "type": "string"
+            },
+            "unity": {
+              "description": "Unity Editor executable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk demo register",
@@ -28,7 +157,40 @@
         "usage": "haiven sdk demo register unity-bossroom --sdk-root path --sdk-revision commit [--dest path] [--hub-cli command]",
         "summary": "Add a pinned Boss Room project to Unity Hub.",
         "network": false,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "demo": {
+              "description": "unity-bossroom",
+              "type": "string"
+            },
+            "dest": {
+              "description": "assembled demo folder",
+              "type": "string"
+            },
+            "hub-cli": {
+              "description": "Unity CLI command or path",
+              "type": "string"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the SDK checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "SDK checkout containing the assembled demo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk fake-server",
@@ -36,7 +198,55 @@
         "usage": "haiven sdk fake-server [--addr host:port] [--token VALUE:USER[:expired|:invalid]]... [--route type]... [--rate-limited type]... [--deferred type]... [--record file.jsonl] [--ready-file file.json]",
         "summary": "Serve a local model of the gaming WebSocket (/v0/ws) with control levers, until interrupted.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "addr": {
+              "description": "listen address",
+              "type": "string"
+            },
+            "deferred": {
+              "description": "message type answered only on /control/answer-deferred",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rate-limited": {
+              "description": "message type the rate limiter rejects",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "ready-file": {
+              "description": "file that receives the listening addresses",
+              "type": "string"
+            },
+            "record": {
+              "description": "JSON Lines transcript path",
+              "type": "string"
+            },
+            "route": {
+              "description": "message type the router answers",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "token": {
+              "description": "VALUE:USER[:expired|:invalid]",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk starter create",
@@ -44,7 +254,42 @@
         "usage": "haiven sdk starter create <starter> --dest path [--preview] [--yes] [--param name=value]...",
         "summary": "Optionally preview or automate sample creation without replacing the native guide.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "dest": {
+              "description": "new project destination",
+              "type": "string"
+            },
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "preview": {
+              "description": "plan without writing",
+              "type": "boolean"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the reviewed plan",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "starter",
+            "dest"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk starter describe",
@@ -52,7 +297,22 @@
         "usage": "haiven sdk starter describe <starter>",
         "summary": "Describe a trusted starter and its normative native onboarding guide.",
         "network": false,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "starter": {
+              "description": "starter id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "starter"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
       },
       {
         "name": "sdk starter integrate",
@@ -60,7 +320,42 @@
         "usage": "haiven sdk starter integrate <starter> --project path [--preview] [--yes] [--param name=value]...",
         "summary": "Optionally preview or automate native onboarding in a clean Git worktree. A changed starter lock is refused.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "preview": {
+              "description": "plan without writing",
+              "type": "boolean"
+            },
+            "project": {
+              "description": "existing project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the reviewed plan",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "starter",
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk starter list",
@@ -68,7 +363,31 @@
         "usage": "haiven sdk starter list [--engine name] [--journey name] [--platform name] [--feature name]",
         "summary": "List trusted SDK starters with immutable native guides and stable manual steps.",
         "network": false,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "engine": {
+              "description": "engine catalog tag",
+              "type": "string"
+            },
+            "feature": {
+              "description": "required feature",
+              "type": "string"
+            },
+            "journey": {
+              "description": "onboarding journey",
+              "type": "string"
+            },
+            "platform": {
+              "description": "supported host platform",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
       },
       {
         "name": "sdk starter run",
@@ -76,7 +395,34 @@
         "usage": "haiven sdk starter run <starter> --project path [--param name=value]...",
         "summary": "Build and run a supported demo through its verified SDK-owned lifecycle runner.",
         "network": true,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "project": {
+              "description": "project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "starter",
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
       },
       {
         "name": "sdk starter verify",
@@ -84,7 +430,26 @@
         "usage": "haiven sdk starter verify --project path [--starter id]",
         "summary": "Verify locked or native/manual onboarding; pending guide steps are never success.",
         "network": false,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "project": {
+              "description": "project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id for a project without a CLI lock",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
       }
     ]
   },

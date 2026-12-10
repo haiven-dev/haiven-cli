@@ -1,0 +1,357 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Haiven studio upload",
+    "version": "0.1.0",
+    "description": "upload/v0. Routes a studio key may call, plus the public tag catalog those commands read with no key."
+  },
+  "paths": {
+    "/studios/keys/self": {
+      "get": {
+        "responses": {
+          "200": {"description": "The key, its studio, its game and its permissions."}
+        }
+      }
+    },
+    "/studios/apps/steam/import": {
+      "get": {
+        "parameters": [
+          {"name": "steamID", "in": "query", "required": true, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {"description": "Steam store text and media URLs for one app id."}
+        }
+      }
+    },
+    "/studios/{studio_id}/apps": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name"],
+                "properties": {"name": {"type": "string"}}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "The new draft game."}
+        }
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}": {
+      "get": {
+        "responses": {
+          "200": {"description": "The game."}
+        }
+      },
+      "patch": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {"type": "string"},
+                  "publishers": {"type": "array", "items": {"type": "string"}},
+                  "shortDescription": {"type": "string"},
+                  "longDescription": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "The updated game fields."}
+        }
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/tags": {
+      "get": {
+        "responses": {"200": {"description": "Tags on the game."}}
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "responses": {"204": {"description": "Tags added."}}
+      },
+      "delete": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "responses": {"204": {"description": "Tags removed."}}
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/external-links": {
+      "get": {
+        "responses": {"200": {"description": "Links on the game."}}
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "link"],
+                  "properties": {
+                    "type": {"type": "string"},
+                    "label": {"type": "string"},
+                    "link": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "Links created."}}
+      },
+      "patch": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "type", "link"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "type": {"type": "string"},
+                    "label": {"type": "string"},
+                    "link": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "Links updated."}}
+      },
+      "delete": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "responses": {"204": {"description": "Links removed."}}
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/requirements": {
+      "get": {
+        "responses": {"200": {"description": "Requirement rows. A row missing from a later write is kept."}}
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["osCode", "reqType"],
+                  "properties": {
+                    "osCode": {"type": "string"},
+                    "reqType": {"type": "string"},
+                    "osDescription": {"type": "string"},
+                    "processor": {"type": "string"},
+                    "memory": {"type": "string"},
+                    "graphics": {"type": "string"},
+                    "storage": {"type": "string"},
+                    "notes": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "Rows created or updated."}}
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/media": {
+      "get": {
+        "responses": {"200": {"description": "Store art, screenshots and videos."}}
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "heroImage": {"$ref": "#/components/schemas/StoreArt"},
+                  "square": {"$ref": "#/components/schemas/StoreArt"},
+                  "landscape": {"$ref": "#/components/schemas/StoreArt"},
+                  "portrait": {"$ref": "#/components/schemas/StoreArt"},
+                  "screenshots": {
+                    "type": "array",
+                    "items": {"$ref": "#/components/schemas/Screenshot"}
+                  },
+                  "videos": {
+                    "type": "array",
+                    "items": {"$ref": "#/components/schemas/Video"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "Presigned upload URLs."}}
+      },
+      "delete": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "responses": {"204": {"description": "Media removed."}}
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/media/parts": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["mediaId", "uploadId", "partNumbers"],
+                "properties": {
+                  "mediaId": {"type": "string"},
+                  "uploadId": {"type": "string"},
+                  "partNumbers": {"type": "array", "items": {"type": "integer"}}
+                }
+              }
+            }
+          }
+        },
+        "responses": {"200": {"description": "Fresh part URLs, in the requested order."}}
+      }
+    },
+    "/studios/{studio_id}/apps/{app_id}/media/complete": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mediaIds": {"type": "array", "items": {"type": "string"}},
+                  "videoThumbnails": {"type": "array", "items": {"type": "string"}},
+                  "uploads": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["mediaId", "uploadId", "parts"],
+                      "properties": {
+                        "mediaId": {"type": "string"},
+                        "uploadId": {"type": "string"},
+                        "parts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["partNumber", "etag"],
+                            "properties": {
+                              "partNumber": {"type": "integer"},
+                              "etag": {"type": "string"}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {"description": "Uploaded and promoted."},
+          "202": {"description": "Scanning. The same request is safe to repeat."}
+        }
+      }
+    },
+    "/apps/tags": {
+      "get": {
+        "responses": {"200": {"description": "Every tag. No credential."}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StoreArt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "fileExt", "contentType"],
+        "properties": {
+          "id": {"type": "string"},
+          "fileExt": {"type": "string"},
+          "contentType": {"type": "string"}
+        }
+      },
+      "Screenshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "fileExt", "contentType", "displayOrder"],
+        "properties": {
+          "id": {"type": "string"},
+          "fileExt": {"type": "string"},
+          "contentType": {"type": "string"},
+          "displayOrder": {"type": "integer"}
+        }
+      },
+      "Video": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "videoTitle", "fileExt", "contentType", "displayOrder", "thumbnailFileExt", "thumbnailContentType"],
+        "properties": {
+          "id": {"type": "string"},
+          "videoTitle": {"type": "string"},
+          "fileExt": {"type": "string"},
+          "contentType": {"type": "string"},
+          "displayOrder": {"type": "integer"},
+          "thumbnailFileExt": {"type": "string"},
+          "thumbnailContentType": {"type": "string"},
+          "fileSize": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio whoami",
+  "ok": false,
+  "code": "api-error",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    },
+    "response": {
+      "status": 401,
+      "code": "unauthorized"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "studio-key-refused",
+      "severity": "error",
+      "message": "HTTP 401 from GET /studios/keys/self: unauthorized",
+      "fix": "Create a new key in Studio settings, API keys, and set HAIVEN_STUDIO_KEY."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

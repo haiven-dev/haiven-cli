@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio game create",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "studio-confirmation-required",
+      "severity": "error",
+      "message": "review --preview before sending, then pass --yes",
+      "fix": "Review --preview, then repeat with --yes."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

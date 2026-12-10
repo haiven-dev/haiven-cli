@@ -84,6 +84,12 @@ type command struct {
 	network bool
 	// readsProject marks commands that read haiven.toml.
 	readsProject bool
+	// writes is true when the command changes remote or local state.
+	writes bool
+	// destructive is true when the command can remove remote state.
+	destructive bool
+	// inputs is the JSON Schema of the command's flags and arguments.
+	inputs map[string]any
 	// data is a zero value of the command's data type, reflected into its
 	// published schema.
 	data any

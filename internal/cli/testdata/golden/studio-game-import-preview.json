@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio game import-steam",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "steam_id": "1234560",
+    "out": "game.toml",
+    "applied": false,
+    "file": "schema = \"haiven.dev/studio-game/v1\"\ngame_id = \"\"\nname = \"Star Drift\"\npublishers = [\"Astrotechs\"]\nshort_description = \"A space roguelike.\"\nlong_description = \"Drift.\"\n\n[source]\n  kind = \"steam_store\"\n  ref = \"https://store.steampowered.com/app/1234560\"\n\n# Steam media. These URLs are not downloaded.\n# header: https://cdn.example/header.jpg\n# screenshot: https://cdn.example/shot.jpg\n# video thumbnail: https://cdn.example/thumb.jpg\n# video hls: https://cdn.example/v.m3u8\n# video dash: https://cdn.example/v.mpd\n# video dash av1: https://cdn.example/v-av1.mpd\n",
+    "requests": [],
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    }
+  },
+  "diagnostics": [],
+  "next": [
+    "Repeat with --yes to send these requests."
+  ],
+  "truncated": false
+}

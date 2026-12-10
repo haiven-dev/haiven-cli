@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio game update",
+  "ok": false,
+  "code": "invalid-manifest",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "studio-game-file-invalid",
+      "severity": "error",
+      "message": "schema must be haiven.dev/studio-game/v1",
+      "fix": "Fix the file. `haiven schema studio-game` prints its schema."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

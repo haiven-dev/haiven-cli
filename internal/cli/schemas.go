@@ -24,6 +24,8 @@ const (
 	SchemaBridgeCommand = "bridge-command"
 	// SchemaTranscript is one line of a `haiven sdk fake-server --record` file.
 	SchemaTranscript = "fake-server-transcript"
+	// SchemaStudioGame is the TOML game file read by studio game update.
+	SchemaStudioGame = "studio-game"
 )
 
 // schemaIDPrefix namespaces published schema ids. URNs avoid implying a
@@ -95,6 +97,23 @@ func schemaFor(name string, strict bool) (*jsonschema.Schema, bool) {
 		s.Title = project.FileName
 		s.Description = "The haiven project file, written as TOML; this schema describes its decoded shape."
 		return s, true
+	case SchemaStudioGame:
+		s := reflectSchema(&studioGameFile{}, "studio-game:v1", strict)
+		s.Title = studioGameSchemaID
+		s.Description = "TOML game file written by haiven studio game import-steam and read by haiven studio game update."
+		if p, ok := s.Properties.Get("schema"); ok {
+			p.Const = studioGameSchemaID
+		}
+		return s, true
+	}
+	if cmd := commandForSchema(name); cmd != nil && cmd.data != nil {
+		if shaped, ok := cmd.data.(studioShaped); ok {
+			s := shaped.studioSchema(strict)
+			s.ID = jsonschema.ID(schemaIDPrefix + "cli-data:" + schemaName(cmd) + ":v1")
+			s.Title = "haiven " + cmd.name + " data"
+			s.Version = jsonschema.Version
+			return withErrorData(s), true
+		}
 	}
 	cmd := commandForSchema(name)
 	if cmd == nil || cmd.data == nil {
@@ -150,7 +169,7 @@ func commandForSchema(name string) *command {
 
 // schemaNames lists every name `haiven schema` accepts.
 func schemaNames() []string {
-	fixed := []string{SchemaResult, SchemaExitCodes, SchemaProject, SchemaBridgeCommand, SchemaTranscript}
+	fixed := []string{SchemaResult, SchemaExitCodes, SchemaProject, SchemaBridgeCommand, SchemaTranscript, SchemaStudioGame}
 	names := append([]string(nil), fixed...)
 	for _, c := range commands {
 		if c.data != nil {

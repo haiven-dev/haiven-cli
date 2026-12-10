@@ -1,0 +1,28 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio whoami",
+  "ok": false,
+  "code": "api-error",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    },
+    "response": {
+      "status": 500,
+      "code": "internal_error"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "api-http-error",
+      "severity": "error",
+      "message": "HTTP 500 from GET /studios/keys/self: internal_error",
+      "fix": "Read data.response for the API's own error code."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

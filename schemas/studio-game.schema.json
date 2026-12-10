@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:haiven.dev:studio-game:v1",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "haiven.dev/studio-game/v1"
+    },
+    "game_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "publishers": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "short_description": {
+      "type": "string"
+    },
+    "long_description": {
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "link"
+        ]
+      },
+      "type": "array"
+    },
+    "requirements": {
+      "items": {
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "minimum",
+              "recommended"
+            ]
+          },
+          "os": {
+            "type": "string"
+          },
+          "processor": {
+            "type": "string"
+          },
+          "memory": {
+            "type": "string"
+          },
+          "graphics": {
+            "type": "string"
+          },
+          "storage": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "level"
+        ]
+      },
+      "type": "array"
+    },
+    "source": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "kind",
+        "ref"
+      ]
+    }
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "game_id"
+  ],
+  "title": "haiven.dev/studio-game/v1",
+  "description": "TOML game file written by haiven studio game import-steam and read by haiven studio game update."
+}

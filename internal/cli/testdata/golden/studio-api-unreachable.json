@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio whoami",
+  "ok": false,
+  "code": "runner-unavailable",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "api-unreachable",
+      "severity": "error",
+      "message": "GET /studios/keys/self: Get \"https://sbx.haiven.gg/v0/studios/keys/self\": dial tcp: connection refused",
+      "fix": "Check the base URL (--base-url or HAIVEN_API_URL) and network access."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}
