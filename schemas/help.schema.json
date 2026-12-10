@@ -33,6 +33,18 @@
               "reads_project": {
                 "type": "boolean",
                 "description": "True when the command reads haiven.toml."
+              },
+              "inputs": {
+                "type": "object",
+                "description": "JSON Schema of the command's flags and arguments."
+              },
+              "writes": {
+                "type": "boolean",
+                "description": "True when the command changes remote or local state."
+              },
+              "destructive": {
+                "type": "boolean",
+                "description": "True when the command can remove something."
               }
             },
             "type": "object",
@@ -41,7 +53,10 @@
               "usage",
               "summary",
               "network",
-              "reads_project"
+              "reads_project",
+              "inputs",
+              "writes",
+              "destructive"
             ]
           },
           "type": "array"

@@ -1,0 +1,72 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio game update",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "game_id": "4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5",
+    "applied": false,
+    "requests": [
+      {
+        "method": "PATCH",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5",
+        "body": {
+          "shortDescription": "A roguelike in orbit."
+        },
+        "before": {
+          "shortDescription": "old"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5/tags",
+        "body": [
+          "22222222-2222-4222-8222-222222222222"
+        ],
+        "before": null
+      },
+      {
+        "method": "PATCH",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5/external-links",
+        "body": [
+          {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "type": "website",
+            "link": "https://stardrift.example"
+          }
+        ],
+        "before": null
+      },
+      {
+        "method": "POST",
+        "path": "/studios/9b1c2d34-5e6f-4a7b-8c9d-0e1f2a3b4c5d/apps/4c7e9f10-2a3b-4c5d-8e9f-a0b1c2d3e4f5/requirements",
+        "body": [
+          {
+            "osCode": "windows",
+            "reqType": "minimum",
+            "osDescription": "Windows 10"
+          }
+        ],
+        "before": null
+      }
+    ],
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:188ae64d883d27df8936608da6bafbe43d401ef85a9e541a38002b04ad462a97"
+    },
+    "kept_requirements": [
+      {
+        "platform": "linux",
+        "level": "minimum"
+      }
+    ],
+    "note": "Requirement rows not in the file are kept. No route deletes them."
+  },
+  "diagnostics": [],
+  "next": [
+    "Repeat with --yes to send these requests."
+  ],
+  "truncated": false
+}

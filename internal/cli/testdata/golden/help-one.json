@@ -11,7 +11,22 @@
         "usage": "haiven explain <code>",
         "summary": "Explain an outcome or diagnostic code and its fix.",
         "network": false,
-        "reads_project": false
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "description": "outcome or diagnostic code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
       }
     ]
   },

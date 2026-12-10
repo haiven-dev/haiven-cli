@@ -89,6 +89,10 @@ requires verified contract evidence before it sends a request. Start with
 `haiven capabilities` and `haiven schema project` to inspect commands and project
 version pins. The JSON schemas live in [schemas](schemas/).
 
+## Studio upload
+
+`haiven studio` creates and updates a game and uploads its images and video with `HAIVEN_STUDIO_KEY`. The commands, the game file and the Python scripts in [skills/haiven-studio-upload](skills/haiven-studio-upload/) are described in [the studio commands specification](docs/specs/2026-12-10-studio-commands.md).
+
 The source license is [Apache 2.0](LICENSE). Release archives include the
 [Haiven notice](NOTICE) and third-party dependency notices.
 

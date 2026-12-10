@@ -180,6 +180,15 @@ const (
 	DiagStarterUnversionedProject   DiagnosticCode = "starter-unversioned-project"
 	DiagStarterLockChanged          DiagnosticCode = "starter-lock-changed"
 	DiagMalformedPathEscape         DiagnosticCode = "malformed-path-escape"
+	DiagStudioTargetMissing         DiagnosticCode = "studio-target-missing"
+	DiagStudioTargetInsecure        DiagnosticCode = "studio-target-insecure"
+	DiagStudioKeyMissing            DiagnosticCode = "studio-key-missing"
+	DiagStudioKeyRefused            DiagnosticCode = "studio-key-refused"
+	DiagStudioForbidden             DiagnosticCode = "studio-forbidden"
+	DiagStudioConfirmationRequired  DiagnosticCode = "studio-confirmation-required"
+	DiagStudioGameRequired          DiagnosticCode = "studio-game-required"
+	DiagStudioGameFileInvalid       DiagnosticCode = "studio-game-file-invalid"
+	DiagStudioMediaFileInvalid      DiagnosticCode = "studio-media-file-invalid"
 )
 
 // Explanation is the deterministic text `haiven explain` prints for a code.
@@ -244,6 +253,15 @@ var diagnostics = []struct {
 	{DiagStarterUnversionedProject, Explanation{OutcomeUsage, "integrate apply refuses a project that is not a Git worktree, because the original files would not be recoverable.", "Commit the project in Git and retry, or pass --preview. This release does not take a backup."}},
 	{DiagStarterLockChanged, Explanation{OutcomeUsage, "The requested starter, recipe identities, or parameters do not match .haiven/starter.lock.json.", "Rerun with the locked starter and parameters. Upgrade and migration are outside this release."}},
 	{DiagMalformedPathEscape, Explanation{OutcomeUsage, "A concrete path segment is not valid percent-encoding.", "Percent-encode the path segment, or pass the decoded value with -p name=value."}},
+	{DiagStudioTargetMissing, Explanation{OutcomeUsage, "Neither --base-url nor HAIVEN_API_URL is set.", "Pass --base-url or set HAIVEN_API_URL to the API base, including /v0."}},
+	{DiagStudioTargetInsecure, Explanation{OutcomeUsage, "The base URL is plain HTTP and not local.", "Use an https URL, or http://localhost or http://127.0.0.1."}},
+	{DiagStudioKeyMissing, Explanation{OutcomeUsage, "HAIVEN_STUDIO_KEY is unset or is not a studio key.", "Create a key in Studio settings, API keys, and set HAIVEN_STUDIO_KEY."}},
+	{DiagStudioKeyRefused, Explanation{OutcomeAPIError, "The API answered 401 to the studio key.", "Create a new key in Studio settings, API keys, and set HAIVEN_STUDIO_KEY."}},
+	{DiagStudioForbidden, Explanation{OutcomeAPIError, "The API answered 403, or the key lacks the permission or the game.", "Use a key whose permissions and game cover this command."}},
+	{DiagStudioConfirmationRequired, Explanation{OutcomeUsage, "A write was requested without --preview or --yes.", "Review --preview, then repeat with --yes."}},
+	{DiagStudioGameRequired, Explanation{OutcomeUsage, "A studio-wide key was used without --game.", "Pass --game with the app UUID, or use a key bound to the game."}},
+	{DiagStudioGameFileInvalid, Explanation{OutcomeInvalidManifest, "The game file does not match its schema, or names an unknown tag.", "Fix the file. `haiven schema studio-game` prints its schema."}},
+	{DiagStudioMediaFileInvalid, Explanation{OutcomeUsage, "A file's type, size or location is not accepted.", "Use JPEG, PNG or WebP for images and MP4 for video. Video must be within the size cap."}},
 }
 
 // outcomeExplanations explains each run outcome.

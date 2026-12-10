@@ -92,7 +92,16 @@
               "contract-artifact-unverified",
               "starter-unversioned-project",
               "starter-lock-changed",
-              "malformed-path-escape"
+              "malformed-path-escape",
+              "studio-target-missing",
+              "studio-target-insecure",
+              "studio-key-missing",
+              "studio-key-refused",
+              "studio-forbidden",
+              "studio-confirmation-required",
+              "studio-game-required",
+              "studio-game-file-invalid",
+              "studio-media-file-invalid"
             ]
           },
           "severity": {

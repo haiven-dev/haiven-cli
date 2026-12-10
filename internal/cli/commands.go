@@ -111,16 +111,27 @@ func groupSummary(name string) string {
 
 // CommandInfo describes one command in help and capabilities.
 type CommandInfo struct {
-	Name         string `json:"name" jsonschema_description:"The full command name, space-separated for a command in a group."`
-	Group        string `json:"group,omitempty" jsonschema_description:"The group the command belongs to; absent for a top-level command."`
-	Usage        string `json:"usage"`
-	Summary      string `json:"summary"`
-	Network      bool   `json:"network" jsonschema_description:"True when the command may make network calls."`
-	ReadsProject bool   `json:"reads_project" jsonschema_description:"True when the command reads haiven.toml."`
+	Name         string         `json:"name" jsonschema_description:"The full command name, space-separated for a command in a group."`
+	Group        string         `json:"group,omitempty" jsonschema_description:"The group the command belongs to; absent for a top-level command."`
+	Usage        string         `json:"usage"`
+	Summary      string         `json:"summary"`
+	Network      bool           `json:"network" jsonschema_description:"True when the command may make network calls."`
+	ReadsProject bool           `json:"reads_project" jsonschema_description:"True when the command reads haiven.toml."`
+	Inputs       map[string]any `json:"inputs" jsonschema_description:"JSON Schema of the command's flags and arguments."`
+	Writes       bool           `json:"writes" jsonschema_description:"True when the command changes remote or local state."`
+	Destructive  bool           `json:"destructive" jsonschema_description:"True when the command can remove something."`
 }
 
 func infoFor(c *command) CommandInfo {
-	return CommandInfo{Name: c.name, Group: groupOf(c.name), Usage: c.usage, Summary: c.summary, Network: c.network, ReadsProject: c.readsProject}
+	inputs := c.inputs
+	if inputs == nil {
+		inputs = inputObject(nil)
+	}
+	return CommandInfo{
+		Name: c.name, Group: groupOf(c.name), Usage: c.usage, Summary: c.summary,
+		Network: c.network, ReadsProject: c.readsProject,
+		Inputs: inputs, Writes: c.writes, Destructive: c.destructive,
+	}
 }
 
 func commandInfos() []CommandInfo {
