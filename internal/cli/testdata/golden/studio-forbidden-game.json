@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio media list",
+  "ok": false,
+  "code": "api-error",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:bed5eda46fa3eaa9b876f219993bc146d008a331bea46355140e2bb18bb0ba26"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "studio-forbidden",
+      "severity": "error",
+      "message": "the key is bound to a different game",
+      "fix": "Use a key whose permissions and game cover this command."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "schema",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {},
+  "diagnostics": [
+    {
+      "code": "unknown-schema",
+      "severity": "error",
+      "message": "no schema named \"nope\"; known: result, exit-codes, project, bridge-command, fake-server-transcript, studio-game, api-call, api-list, capabilities, explain, help, schema, sdk-demo-build, sdk-demo-open, sdk-demo-register, sdk-fake-server, sdk-starter-create, sdk-starter-describe, sdk-starter-integrate, sdk-starter-list, sdk-starter-run, sdk-starter-verify, studio-game-create, studio-game-get, studio-game-import-steam, studio-game-links-add, studio-game-links-list, studio-game-links-remove, studio-game-links-update, studio-game-requirements-list, studio-game-requirements-set, studio-game-set, studio-game-steam-info, studio-game-tags-add, studio-game-tags-catalog, studio-game-tags-list, studio-game-tags-remove, studio-game-update, studio-media-list, studio-media-remove, studio-media-upload, studio-whoami, version",
+      "fix": "Run `haiven capabilities` and read `schemas`."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}

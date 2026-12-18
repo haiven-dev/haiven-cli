@@ -1,0 +1,1674 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "capabilities",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "cli_version": "1.2.3",
+    "platform": "linux/amd64",
+    "result_schema": "haiven.dev/cli-result/v1",
+    "commands": [
+      {
+        "name": "capabilities",
+        "usage": "haiven capabilities",
+        "summary": "Describe this CLI: commands, schemas, codes, and the project pin. The first call an agent makes.",
+        "network": false,
+        "reads_project": true,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "explain",
+        "usage": "haiven explain <code>",
+        "summary": "Explain an outcome or diagnostic code and its fix.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "description": "outcome or diagnostic code",
+              "type": "string",
+              "x-haiven-position": 0
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "help",
+        "usage": "haiven help [command...]",
+        "summary": "Show usage for every command, one command family, or one command.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "description": "command words, for example sdk starter list",
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "x-haiven-position": 0
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "schema",
+        "usage": "haiven schema <name>",
+        "summary": "Print a published JSON Schema: result, exit-codes, project, or a command's data.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "description": "schema name",
+              "type": "string",
+              "x-haiven-position": 0
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "version",
+        "usage": "haiven version",
+        "summary": "Print the CLI version and platform.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "api call",
+        "group": "api",
+        "usage": "haiven api call <METHOD> <path> [-p name=value]... [-q name=value]... [-f name=value]... [--body json|@file|@-] [--surface s] [--base-url url] [--dry-run] [--show-secrets] [--openapi file|URL]...",
+        "summary": "Build a public HTTP API request. Sending stays unavailable until an immutable contract artifact is verified by version and digest; --dry-run prints the request.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL",
+              "type": "string"
+            },
+            "body": {
+              "description": "JSON body, @file or @-",
+              "type": "string"
+            },
+            "dry-run": {
+              "description": "print the request without sending it",
+              "type": "boolean"
+            },
+            "f": {
+              "description": "form field name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "method": {
+              "description": "HTTP method",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "openapi": {
+              "description": "API description file or URL",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "p": {
+              "description": "path parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "path": {
+              "description": "request path",
+              "type": "string",
+              "x-haiven-position": 1
+            },
+            "q": {
+              "description": "query parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "show-secrets": {
+              "description": "do not redact secret fields in the response",
+              "type": "boolean"
+            },
+            "surface": {
+              "description": "API surface",
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "path"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "api list",
+        "group": "api",
+        "usage": "haiven api list [--openapi file|URL]... [--surface name]... [--match text]",
+        "summary": "List the operations of a public HTTP API description.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "match": {
+              "description": "path text, case-insensitive",
+              "type": "string"
+            },
+            "openapi": {
+              "description": "API description file or URL",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "surface": {
+              "description": "surface name",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "sdk demo build",
+        "group": "sdk",
+        "usage": "haiven sdk demo build unity-bossroom|unreal-lyra --sdk-root path --sdk-revision commit --target linux64|win64|osx [--dest path] [--out path] [unity-bossroom: [--unity path] [--timeout seconds]] [unreal-lyra: [--engine path] [--content path] [--item code=item]... [--editor-only]]",
+        "summary": "Build Boss Room or Lyra from a development SDK checkout. Use the native editor to build standalone demo checkouts.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "description": "Lyra project whose content is copied in",
+              "type": "string"
+            },
+            "demo": {
+              "description": "unity-bossroom or unreal-lyra",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "dest": {
+              "description": "generated demo folder",
+              "type": "string"
+            },
+            "editor-only": {
+              "description": "compile LyraEditor without packaging a client",
+              "type": "boolean"
+            },
+            "engine": {
+              "description": "Unreal Engine root",
+              "type": "string"
+            },
+            "item": {
+              "description": "item entitlement mapping code=item",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "out": {
+              "description": "standalone output folder",
+              "type": "string"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the SDK checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "SDK checkout containing the demo",
+              "type": "string"
+            },
+            "target": {
+              "description": "linux64, win64 or osx",
+              "type": "string"
+            },
+            "timeout": {
+              "description": "Unity build timeout in seconds",
+              "type": "number"
+            },
+            "unity": {
+              "description": "Unity editor executable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision",
+            "target"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk demo open",
+        "group": "sdk",
+        "usage": "haiven sdk demo open unity-bossroom|unreal-lyra|godot-demo --sdk-root path --sdk-revision commit [--no-editor] [unity-bossroom: [--unity path]] [unity-bossroom development checkout: --api-root path [--dest path] [--backend local-api|wsfixture|auto] [--oauth]] [unreal-lyra: [--engine path] [--dest path] [--content path] [--item code=item]...] [godot-demo: [--godot path]]",
+        "summary": "Open a pinned Boss Room, Lyra, or Godot demo in its editor.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "api-root": {
+              "description": "source checkout for the local backend",
+              "type": "string"
+            },
+            "backend": {
+              "description": "local-api, wsfixture or auto",
+              "type": "string"
+            },
+            "content": {
+              "description": "Lyra project created from Fab",
+              "type": "string"
+            },
+            "demo": {
+              "description": "unity-bossroom, unreal-lyra or godot-demo",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "dest": {
+              "description": "generated project folder",
+              "type": "string"
+            },
+            "engine": {
+              "description": "Unreal Engine root or editor",
+              "type": "string"
+            },
+            "godot": {
+              "description": "Godot editor executable",
+              "type": "string"
+            },
+            "item": {
+              "description": "item entitlement mapping code=item",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "no-editor": {
+              "description": "prepare the checkout without launching an editor",
+              "type": "boolean"
+            },
+            "oauth": {
+              "description": "use the local API's browser sign-in",
+              "type": "boolean"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "pinned demo or development SDK checkout",
+              "type": "string"
+            },
+            "unity": {
+              "description": "Unity Editor executable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk demo register",
+        "group": "sdk",
+        "usage": "haiven sdk demo register unity-bossroom --sdk-root path --sdk-revision commit [--dest path] [--hub-cli command]",
+        "summary": "Add a pinned Boss Room project to Unity Hub.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "demo": {
+              "description": "unity-bossroom",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "dest": {
+              "description": "assembled demo folder",
+              "type": "string"
+            },
+            "hub-cli": {
+              "description": "Unity CLI command or path",
+              "type": "string"
+            },
+            "sdk-revision": {
+              "description": "full commit ID of the SDK checkout",
+              "type": "string"
+            },
+            "sdk-root": {
+              "description": "SDK checkout containing the assembled demo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "demo",
+            "sdk-root",
+            "sdk-revision"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk fake-server",
+        "group": "sdk",
+        "usage": "haiven sdk fake-server [--addr host:port] [--token VALUE:USER[:expired|:invalid]]... [--route type]... [--rate-limited type]... [--deferred type]... [--record file.jsonl] [--ready-file file.json]",
+        "summary": "Serve a local model of the gaming WebSocket (/v0/ws) with control levers, until interrupted.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "addr": {
+              "description": "listen address",
+              "type": "string"
+            },
+            "deferred": {
+              "description": "message type answered only on /control/answer-deferred",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rate-limited": {
+              "description": "message type the rate limiter rejects",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "ready-file": {
+              "description": "file that receives the listening addresses",
+              "type": "string"
+            },
+            "record": {
+              "description": "JSON Lines transcript path",
+              "type": "string"
+            },
+            "route": {
+              "description": "message type the router answers",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "token": {
+              "description": "VALUE:USER[:expired|:invalid]",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter create",
+        "group": "sdk",
+        "usage": "haiven sdk starter create <starter> --dest path [--preview] [--yes] [--param name=value]...",
+        "summary": "Optionally preview or automate sample creation without replacing the native guide.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "dest": {
+              "description": "new project destination",
+              "type": "string"
+            },
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "preview": {
+              "description": "plan without writing",
+              "type": "boolean"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "yes": {
+              "description": "send the reviewed plan",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "starter",
+            "dest"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter describe",
+        "group": "sdk",
+        "usage": "haiven sdk starter describe <starter>",
+        "summary": "Describe a trusted starter and its normative native onboarding guide.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "starter": {
+              "description": "starter id",
+              "type": "string",
+              "x-haiven-position": 0
+            }
+          },
+          "required": [
+            "starter"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter integrate",
+        "group": "sdk",
+        "usage": "haiven sdk starter integrate <starter> --project path [--preview] [--yes] [--param name=value]...",
+        "summary": "Optionally preview or automate native onboarding in a clean Git worktree. A changed starter lock is refused.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "preview": {
+              "description": "plan without writing",
+              "type": "boolean"
+            },
+            "project": {
+              "description": "existing project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "yes": {
+              "description": "send the reviewed plan",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "starter",
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter list",
+        "group": "sdk",
+        "usage": "haiven sdk starter list [--engine name] [--journey name] [--platform name] [--feature name]",
+        "summary": "List trusted SDK starters with immutable native guides and stable manual steps.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "engine": {
+              "description": "engine catalog tag",
+              "type": "string"
+            },
+            "feature": {
+              "description": "required feature",
+              "type": "string"
+            },
+            "journey": {
+              "description": "onboarding journey",
+              "type": "string"
+            },
+            "platform": {
+              "description": "supported host platform",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter run",
+        "group": "sdk",
+        "usage": "haiven sdk starter run <starter> --project path [--param name=value]...",
+        "summary": "Build and run a supported demo through its verified SDK-owned lifecycle runner.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "param": {
+              "description": "recipe parameter name=value",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "project": {
+              "description": "project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id",
+              "type": "string",
+              "x-haiven-position": 0
+            }
+          },
+          "required": [
+            "starter",
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "sdk starter verify",
+        "group": "sdk",
+        "usage": "haiven sdk starter verify --project path [--starter id]",
+        "summary": "Verify locked or native/manual onboarding; pending guide steps are never success.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "project": {
+              "description": "project root",
+              "type": "string"
+            },
+            "starter": {
+              "description": "starter id for a project without a CLI lock",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game create",
+        "group": "studio",
+        "usage": "haiven studio game create --name text [--base-url url] [--preview] [--yes]",
+        "summary": "Create a draft game. A second run creates another draft.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "name": {
+              "description": "draft game name",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game get",
+        "group": "studio",
+        "usage": "haiven studio game get [--game uuid] [--base-url url]",
+        "summary": "Read the game page.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game import-steam",
+        "group": "studio",
+        "usage": "haiven studio game import-steam --steam-id id --out file [--base-url url] [--preview] [--yes]",
+        "summary": "Write a game file from Steam store text. Refuses to overwrite.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "out": {
+              "description": "game file to write",
+              "type": "string"
+            },
+            "preview": {
+              "description": "print the file without writing it",
+              "type": "boolean"
+            },
+            "steam-id": {
+              "description": "Steam app id",
+              "type": "string"
+            },
+            "yes": {
+              "description": "write the file",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "steam-id",
+            "out"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game links add",
+        "group": "studio",
+        "usage": "haiven studio game links add --type type --link url [--label text] [--game uuid] [--base-url url] [--preview|--yes]",
+        "summary": "Add one external link.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "label": {
+              "description": "external link label",
+              "type": "string"
+            },
+            "link": {
+              "description": "external link URL",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "type": {
+              "description": "external link type",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "link"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game links list",
+        "group": "studio",
+        "usage": "haiven studio game links list [--game uuid] [--base-url url]",
+        "summary": "List the game's external links.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game links remove",
+        "group": "studio",
+        "usage": "haiven studio game links remove --id uuid [--id uuid] [--game uuid] [--base-url url] [--preview|--yes]",
+        "summary": "Remove external links by ID.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "id": {
+              "description": "resource UUID; repeat for each resource",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": true
+      },
+      {
+        "name": "studio game links update",
+        "group": "studio",
+        "usage": "haiven studio game links update --id uuid --type type --link url [--label text] [--game uuid] [--base-url url] [--preview|--yes]",
+        "summary": "Update one external link by ID.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "id": {
+              "description": "link UUID",
+              "type": "string"
+            },
+            "label": {
+              "description": "external link label",
+              "type": "string"
+            },
+            "link": {
+              "description": "external link URL",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "type": {
+              "description": "external link type",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "link",
+            "id"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game requirements list",
+        "group": "studio",
+        "usage": "haiven studio game requirements list [--game uuid] [--base-url url]",
+        "summary": "List the game's system requirements.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game requirements set",
+        "group": "studio",
+        "usage": "haiven studio game requirements set --platform code --level minimum|recommended [--os text] [--processor text] [--memory text] [--graphics text] [--storage text] [--notes text] [--game uuid] [--base-url url] [--preview] [--yes]",
+        "summary": "Create or update one requirement row. Other rows are kept.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "graphics": {
+              "description": "graphics text",
+              "type": "string"
+            },
+            "level": {
+              "description": "minimum or recommended",
+              "type": "string"
+            },
+            "memory": {
+              "description": "memory text",
+              "type": "string"
+            },
+            "notes": {
+              "description": "notes",
+              "type": "string"
+            },
+            "os": {
+              "description": "operating system text",
+              "type": "string"
+            },
+            "platform": {
+              "description": "os code, for example windows",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "processor": {
+              "description": "processor text",
+              "type": "string"
+            },
+            "storage": {
+              "description": "storage text",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "platform",
+            "level"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game set",
+        "group": "studio",
+        "usage": "haiven studio game set <name|publishers|short-description|long-description> (--value text... | --from-file path|-) [--game uuid] [--base-url url] [--preview] [--yes]",
+        "summary": "Change one text field on the game.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "field": {
+              "description": "name, publishers, short-description or long-description",
+              "type": "string",
+              "x-haiven-position": 0
+            },
+            "from-file": {
+              "description": "read the value from a file, or - for stdin",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "value": {
+              "description": "field value; repeat for each publisher",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "field"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game steam-info",
+        "group": "studio",
+        "usage": "haiven studio game steam-info --steam-id id [--base-url url]",
+        "summary": "Read Steam store metadata and media URLs.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "steam-id": {
+              "description": "Steam app id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "steam-id"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game tags add",
+        "group": "studio",
+        "usage": "haiven studio game tags add --tag uuid [--tag uuid] [--game uuid] [--base-url url] [--preview|--yes]",
+        "summary": "Add tags by ID.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "tag": {
+              "description": "resource UUID; repeat for each resource",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio game tags catalog",
+        "group": "studio",
+        "usage": "haiven studio game tags catalog [--base-url url]",
+        "summary": "List the public tag catalog without a studio key.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game tags list",
+        "group": "studio",
+        "usage": "haiven studio game tags list [--game uuid] [--base-url url]",
+        "summary": "List the game's tags.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio game tags remove",
+        "group": "studio",
+        "usage": "haiven studio game tags remove --tag uuid [--tag uuid] [--game uuid] [--base-url url] [--preview|--yes]",
+        "summary": "Remove tags by ID.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "tag": {
+              "description": "resource UUID; repeat for each resource",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tag"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": true
+      },
+      {
+        "name": "studio game update",
+        "group": "studio",
+        "usage": "haiven studio game update --file file [--game uuid] [--base-url url] [--preview] [--yes]",
+        "summary": "Make the game page match the file. Tags and links missing from the file are removed.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "file": {
+              "description": "game file",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the requests without sending them",
+              "type": "boolean"
+            },
+            "yes": {
+              "description": "send the requests",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": true
+      },
+      {
+        "name": "studio media list",
+        "group": "studio",
+        "usage": "haiven studio media list [--game uuid] [--base-url url]",
+        "summary": "List the game's store art, screenshots and videos.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      },
+      {
+        "name": "studio media remove",
+        "group": "studio",
+        "usage": "haiven studio media remove <media-id>... [--game uuid] [--base-url url] [--preview] [--yes]",
+        "summary": "Remove media from the game.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "media-id": {
+              "description": "media ids",
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "x-haiven-position": 0
+            },
+            "preview": {
+              "description": "plan the request without sending it",
+              "type": "boolean"
+            },
+            "yes": {
+              "description": "send the request",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "media-id"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": true
+      },
+      {
+        "name": "studio media upload",
+        "group": "studio",
+        "usage": "haiven studio media upload --kind banner|square|landscape|portrait|screenshot|video <file>... [--thumbnail file] [--title text] [--display-order n] [--source name] [--source-ref ref] [--consent-record ref] [--provenance-file file] [--game uuid] [--base-url url] [--preview] [--yes]",
+        "summary": "Upload images or one video. A file already listed for this game and kind is skipped.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            },
+            "consent-record": {
+              "description": "provenance consent record",
+              "type": "string"
+            },
+            "display-order": {
+              "description": "first display order for screenshots or video",
+              "type": "integer"
+            },
+            "file": {
+              "description": "files to upload",
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "x-haiven-position": 0
+            },
+            "game": {
+              "description": "app UUID, when the key is not bound to a game",
+              "type": "string"
+            },
+            "kind": {
+              "description": "banner, square, landscape, portrait, screenshot or video",
+              "type": "string"
+            },
+            "preview": {
+              "description": "plan the requests without sending them",
+              "type": "boolean"
+            },
+            "provenance-file": {
+              "description": "JSON Lines file, default provenance.jsonl",
+              "type": "string"
+            },
+            "source": {
+              "description": "provenance source, default developer_disk",
+              "type": "string"
+            },
+            "source-ref": {
+              "description": "provenance source reference",
+              "type": "string"
+            },
+            "thumbnail": {
+              "description": "thumbnail image for a video",
+              "type": "string"
+            },
+            "title": {
+              "description": "video title",
+              "type": "string"
+            },
+            "yes": {
+              "description": "send the requests",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "file"
+          ],
+          "type": "object"
+        },
+        "writes": true,
+        "destructive": false
+      },
+      {
+        "name": "studio whoami",
+        "group": "studio",
+        "usage": "haiven studio whoami [--base-url url]",
+        "summary": "Show the studio, game and permissions of HAIVEN_STUDIO_KEY.",
+        "network": true,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "base-url": {
+              "description": "API base URL. Defaults to HAIVEN_API_URL.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      }
+    ],
+    "groups": [
+      {
+        "name": "api",
+        "summary": "Inspect the Haiven HTTP API from a public description. Requests are not sent until a verified contract artifact exists.",
+        "commands": [
+          "api call",
+          "api list"
+        ]
+      },
+      {
+        "name": "sdk",
+        "summary": "Commands for SDK integrators: trusted starters and a local fake of the gaming WebSocket.",
+        "commands": [
+          "sdk demo build",
+          "sdk demo open",
+          "sdk demo register",
+          "sdk fake-server",
+          "sdk starter create",
+          "sdk starter describe",
+          "sdk starter integrate",
+          "sdk starter list",
+          "sdk starter run",
+          "sdk starter verify"
+        ]
+      },
+      {
+        "name": "studio",
+        "summary": "Create and update a Studio game, and upload its images and video, with a studio key.",
+        "commands": [
+          "studio game create",
+          "studio game get",
+          "studio game import-steam",
+          "studio game links add",
+          "studio game links list",
+          "studio game links remove",
+          "studio game links update",
+          "studio game requirements list",
+          "studio game requirements set",
+          "studio game set",
+          "studio game steam-info",
+          "studio game tags add",
+          "studio game tags catalog",
+          "studio game tags list",
+          "studio game tags remove",
+          "studio game update",
+          "studio media list",
+          "studio media remove",
+          "studio media upload",
+          "studio whoami"
+        ]
+      }
+    ],
+    "schemas": [
+      "result",
+      "exit-codes",
+      "project",
+      "bridge-command",
+      "fake-server-transcript",
+      "studio-game",
+      "api-call",
+      "api-list",
+      "capabilities",
+      "explain",
+      "help",
+      "schema",
+      "sdk-demo-build",
+      "sdk-demo-open",
+      "sdk-demo-register",
+      "sdk-fake-server",
+      "sdk-starter-create",
+      "sdk-starter-describe",
+      "sdk-starter-integrate",
+      "sdk-starter-list",
+      "sdk-starter-run",
+      "sdk-starter-verify",
+      "studio-game-create",
+      "studio-game-get",
+      "studio-game-import-steam",
+      "studio-game-links-add",
+      "studio-game-links-list",
+      "studio-game-links-remove",
+      "studio-game-links-update",
+      "studio-game-requirements-list",
+      "studio-game-requirements-set",
+      "studio-game-set",
+      "studio-game-steam-info",
+      "studio-game-tags-add",
+      "studio-game-tags-catalog",
+      "studio-game-tags-list",
+      "studio-game-tags-remove",
+      "studio-game-update",
+      "studio-media-list",
+      "studio-media-remove",
+      "studio-media-upload",
+      "studio-whoami",
+      "version"
+    ],
+    "outcomes": [
+      "ok",
+      "drift",
+      "invalid-manifest",
+      "lock-mismatch",
+      "conformance-failed",
+      "runner-unavailable",
+      "toolchain-missing",
+      "usage",
+      "internal",
+      "api-error"
+    ],
+    "diagnostic_codes": [
+      "unknown-command",
+      "invalid-flag",
+      "missing-argument",
+      "unexpected-argument",
+      "unknown-schema",
+      "unknown-code",
+      "project-not-found",
+      "invalid-project-file",
+      "invalid-version-pin",
+      "pinned-version-unavailable",
+      "pinned-checksum-mismatch",
+      "internal-error",
+      "openapi-not-configured",
+      "openapi-unavailable",
+      "invalid-openapi",
+      "unknown-operation",
+      "ambiguous-operation",
+      "missing-parameter",
+      "unknown-parameter",
+      "invalid-request-body",
+      "api-unreachable",
+      "api-unauthorized",
+      "api-http-error",
+      "fake-server-unavailable",
+      "starter-catalog-invalid",
+      "starter-catalog-untrusted",
+      "starter-unknown",
+      "starter-runner-unavailable",
+      "starter-runner-failed",
+      "starter-manual-required",
+      "starter-journey-unsupported",
+      "starter-unsafe-destination",
+      "starter-dirty-project",
+      "starter-confirmation-required",
+      "starter-evidence-untrusted",
+      "starter-lock-not-found",
+      "starter-drift",
+      "demo-unknown",
+      "demo-revision-mismatch",
+      "demo-open-failed",
+      "demo-build-failed",
+      "demo-register-failed",
+      "contract-artifact-unverified",
+      "starter-unversioned-project",
+      "starter-lock-changed",
+      "malformed-path-escape",
+      "studio-target-missing",
+      "studio-target-insecure",
+      "studio-key-missing",
+      "studio-key-refused",
+      "studio-forbidden",
+      "studio-confirmation-required",
+      "studio-game-required",
+      "studio-game-file-invalid",
+      "studio-media-file-invalid"
+    ],
+    "exit_codes": [
+      {
+        "exit": 0,
+        "meaning": "ok",
+        "outcomes": [
+          "ok"
+        ]
+      },
+      {
+        "exit": 1,
+        "meaning": "check failed (drift, invalid manifest, parity gap) or the API answered with an error",
+        "outcomes": [
+          "drift",
+          "invalid-manifest",
+          "api-error"
+        ]
+      },
+      {
+        "exit": 2,
+        "meaning": "usage error",
+        "outcomes": [
+          "usage"
+        ]
+      },
+      {
+        "exit": 3,
+        "meaning": "environment: toolchain, engine or runner missing (never a silent skip)",
+        "outcomes": [
+          "runner-unavailable",
+          "toolchain-missing"
+        ]
+      },
+      {
+        "exit": 4,
+        "meaning": "integrity: lock mismatch, tampered pack, digest mismatch",
+        "outcomes": [
+          "lock-mismatch"
+        ]
+      },
+      {
+        "exit": 5,
+        "meaning": "conformance scenario failed",
+        "outcomes": [
+          "conformance-failed"
+        ]
+      },
+      {
+        "exit": 10,
+        "meaning": "internal error (a bug in the CLI)",
+        "outcomes": [
+          "internal"
+        ]
+      }
+    ],
+    "project": {
+      "file": "../haiven.toml",
+      "valid": true,
+      "pinned_version": "1.2.3",
+      "pin": "matches"
+    }
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "help",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "commands": [
+      {
+        "name": "explain",
+        "usage": "haiven explain <code>",
+        "summary": "Explain an outcome or diagnostic code and its fix.",
+        "network": false,
+        "reads_project": false,
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "description": "outcome or diagnostic code",
+              "type": "string",
+              "x-haiven-position": 0
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
+        "writes": false,
+        "destructive": false
+      }
+    ]
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

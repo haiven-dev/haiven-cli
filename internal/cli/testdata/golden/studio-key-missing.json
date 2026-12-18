@@ -1,0 +1,24 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "studio whoami",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {
+    "contract": {
+      "surface": "upload/v0",
+      "revision": "0.1.0",
+      "digest": "sha256:bed5eda46fa3eaa9b876f219993bc146d008a331bea46355140e2bb18bb0ba26"
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "studio-key-missing",
+      "severity": "error",
+      "message": "HAIVEN_STUDIO_KEY is unset or is not a studio key",
+      "fix": "Create a key in Studio settings, API keys, and set HAIVEN_STUDIO_KEY."
+    }
+  ],
+  "next": [],
+  "truncated": false
+}
