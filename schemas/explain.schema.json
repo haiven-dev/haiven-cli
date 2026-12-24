@@ -16,7 +16,9 @@
           "type": "string",
           "enum": [
             "outcome",
-            "diagnostic"
+            "diagnostic",
+            "api",
+            "sdk"
           ]
         },
         "outcome": {
@@ -42,15 +44,66 @@
         },
         "fix": {
           "type": "string"
+        },
+        "surfaces": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "description": "Where an api or sdk code appears: rest, http-status, ws, ws-close or sdk. Empty for a CLI code."
+        },
+        "surface": {
+          "type": "string",
+          "description": "The surface whose guidance is shown: --surface, else the first of surfaces."
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "description": "Reasons the API may add to this code, each with its own guidance; pass --reason to see one."
+        },
+        "guidance": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Stable guidance id; never reused or re-pointed."
+            },
+            "what": {
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "next_step": {
+              "type": "string"
+            },
+            "docs_url": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string",
+              "description": "fix-config, sign-in-again, retry, report or wait."
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "what",
+            "cause",
+            "next_step",
+            "docs_url",
+            "action"
+          ],
+          "description": "The error guidance for the code. A CLI diagnostic has it only when it maps to a record."
         }
       },
       "type": "object",
       "required": [
         "code",
         "kind",
-        "outcome",
-        "exit",
-        "summary"
+        "summary",
+        "surfaces"
       ]
     }
   ],

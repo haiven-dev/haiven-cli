@@ -1,0 +1,98 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "setup check",
+  "ok": false,
+  "code": "api-error",
+  "kit_version": "1.2.3",
+  "data": {
+    "engine": "unity",
+    "environment": "sandbox",
+    "guidance_digest": "sha256:89dfcaf42a17e7b5802f7a8cda33786df9e82193b79c400a30423e332d20d61a",
+    "project": "game",
+    "command_working_directory": "game",
+    "config_file": "game/Assets/Resources/haiven.json",
+    "online": true,
+    "steps": [
+      {
+        "id": "unity.integration",
+        "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it.",
+        "check": "redirect-registered",
+        "status": "failed",
+        "detail": "HTTP 400 invalid_handoff_request (redirect_not_allowed)",
+        "commands": [],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/unity#integration",
+        "guidance_ids": [
+          "sign-in.redirect-not-registered",
+          "sign-in.integration-unknown"
+        ]
+      },
+      {
+        "id": "unity.install",
+        "title": "Download the source package and add it with Package Manager > Add package from tarball; Unity compiles it with the project. The haiven-unity-core binary is only the core assembly for a standalone .NET host and has no Unity components, so it is the advanced option.",
+        "check": "sdk-installed",
+        "status": "done",
+        "detail": "com.haiven.sdk 0.1.0-preview.2",
+        "commands": [
+          "gh release download v0.1.0-preview.2 --repo haiven-dev/haiven-sdk-unity --pattern com.haiven.sdk-0.1.0-preview.2-source.tgz"
+        ],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/unity#install",
+        "guidance_ids": [
+          "install.sdk-not-installed"
+        ]
+      },
+      {
+        "id": "unity.configure",
+        "title": "Download the Unity config from Studio > SDK and save it as Assets/Resources/haiven.json.",
+        "check": "config-valid",
+        "status": "done",
+        "detail": "int_test",
+        "commands": [
+          "haiven setup --engine unity --config Assets/Resources/haiven.json"
+        ],
+        "config_keys": [
+          "environment",
+          "integration_id",
+          "redirect_uri"
+        ],
+        "docs_url": "https://docs.haiven.gg/engines/unity#configure",
+        "guidance_ids": [
+          "config.integration-id-missing",
+          "config.environment-unknown",
+          "sign-in.loopback-literal"
+        ]
+      },
+      {
+        "id": "unity.verify",
+        "title": "Press Play and sign in; Studio shows the first connection.",
+        "check": "first-connection",
+        "status": "pending",
+        "reason": "manual",
+        "commands": [
+          "haiven setup check --online --engine unity"
+        ],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/unity#verify",
+        "guidance_ids": [
+          "sign-in.callback-not-delivered",
+          "credential.refused"
+        ]
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "setup-redirect-not-registered",
+      "severity": "error",
+      "message": "Haiven refused integration int_test with redirect http://127.0.0.1:47615/haiven/callback: HTTP 400 invalid_handoff_request (redirect_not_allowed)",
+      "fix": "Copy the redirect from your game config into Studio > SDK > Sign-in, or run haiven setup check --online.",
+      "guidance_id": "sign-in.redirect-not-registered",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#redirect-not-registered"
+    }
+  ],
+  "next": [
+    "haiven explain setup-redirect-not-registered"
+  ],
+  "truncated": false
+}

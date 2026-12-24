@@ -1,0 +1,107 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "setup check",
+  "ok": false,
+  "code": "toolchain-missing",
+  "kit_version": "1.2.3",
+  "data": {
+    "engine": "godot-gdscript",
+    "environment": "staging",
+    "guidance_digest": "sha256:89dfcaf42a17e7b5802f7a8cda33786df9e82193b79c400a30423e332d20d61a",
+    "project": "game",
+    "command_working_directory": "game",
+    "config_file": "game/haiven.cfg",
+    "online": false,
+    "steps": [
+      {
+        "id": "godot-gdscript.integration",
+        "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it.",
+        "check": "redirect-registered",
+        "status": "skipped",
+        "reason": "offline",
+        "commands": [],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/godot#integration",
+        "guidance_ids": [
+          "sign-in.redirect-not-registered",
+          "sign-in.integration-unknown"
+        ]
+      },
+      {
+        "id": "godot-gdscript.install",
+        "title": "Download the addon, which is GDScript source, extract it into the project root, and open the project once so Godot imports it.",
+        "check": "sdk-installed",
+        "status": "failed",
+        "detail": "addons/haiven 0.1.0-preview.1",
+        "commands": [
+          "gh release download v{version} --repo haiven-dev/haiven-sdk-godot --pattern haiven-godot-addon-{version}-source.zip",
+          "cmake -E tar xf haiven-godot-addon-{version}-source.zip"
+        ],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/godot#install",
+        "guidance_ids": [
+          "install.sdk-not-installed"
+        ]
+      },
+      {
+        "id": "godot-gdscript.configure",
+        "title": "Download the Godot config from Studio > SDK and save it as haiven.cfg in the project root; its [haiven] section holds the settings.",
+        "check": "config-valid",
+        "status": "failed",
+        "commands": [
+          "haiven setup --engine godot-gdscript --config haiven.cfg"
+        ],
+        "config_keys": [
+          "environment",
+          "integration_id",
+          "redirect_uri"
+        ],
+        "docs_url": "https://docs.haiven.gg/engines/godot#configure",
+        "guidance_ids": [
+          "config.integration-id-missing",
+          "config.environment-unknown",
+          "sign-in.loopback-literal"
+        ]
+      },
+      {
+        "id": "godot-gdscript.verify",
+        "title": "Run the scene and sign in; Studio shows the first connection.",
+        "check": "first-connection",
+        "status": "pending",
+        "reason": "manual",
+        "commands": [
+          "haiven setup check --online --engine godot-gdscript"
+        ],
+        "config_keys": [],
+        "docs_url": "https://docs.haiven.gg/engines/godot#verify",
+        "guidance_ids": [
+          "sign-in.callback-not-delivered",
+          "credential.refused"
+        ]
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "setup-sdk-version-unsupported",
+      "severity": "error",
+      "message": "addons/haiven 0.1.0-preview.1 is older than 0.1.0-preview.2, the first release that reads haiven.cfg",
+      "path": "game/addons/haiven/plugin.cfg",
+      "fix": "Install SDK 0.1.0-preview.2 or newer with the godot-gdscript.install step.",
+      "docs_url": "https://docs.haiven.gg/engines/godot#install"
+    },
+    {
+      "code": "setup-environment-mismatch",
+      "severity": "error",
+      "message": "api_base_url (sbx.haiven.gg) does not match the site the rest of the config selects",
+      "path": "game/haiven.cfg",
+      "fix": "Remove api_base_url unless the game calls Haiven through a mirror or proxy.",
+      "guidance_id": "sign-in.environment-mismatch",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#environment-mismatch"
+    }
+  ],
+  "next": [
+    "haiven help setup check"
+  ],
+  "truncated": false
+}

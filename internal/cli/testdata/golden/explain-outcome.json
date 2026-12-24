@@ -10,7 +10,8 @@
     "outcome": "lock-mismatch",
     "exit": 4,
     "summary": "Pinned bytes do not match what is on disk or downloaded.",
-    "fix": "Restore the pinned revision; never edit a lock by hand."
+    "fix": "Restore the pinned revision; never edit a lock by hand.",
+    "surfaces": []
   },
   "diagnostics": [],
   "next": [],

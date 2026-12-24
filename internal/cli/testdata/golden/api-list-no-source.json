@@ -13,6 +13,8 @@
       "fix": "Pass --openapi <file|URL> or set HAIVEN_OPENAPI to the public API description."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help api list"
+  ],
   "truncated": false
 }

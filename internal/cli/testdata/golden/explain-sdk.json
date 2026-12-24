@@ -1,0 +1,28 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "explain",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "code": "redirect_uri_localhost",
+    "kind": "sdk",
+    "summary": "The redirect URI uses localhost instead of a literal loopback address.",
+    "fix": "Use the engine's default redirect, for example http://127.0.0.1:47615/haiven/callback for Unity, in both your game config and Studio.",
+    "surfaces": [
+      "sdk"
+    ],
+    "surface": "sdk",
+    "guidance": {
+      "id": "sign-in.loopback-literal",
+      "what": "The redirect URI uses localhost instead of a literal loopback address.",
+      "cause": "Redirect URIs are compared byte for byte, and localhost can resolve to IPv6 or be intercepted.",
+      "next_step": "Use the engine's default redirect, for example http://127.0.0.1:47615/haiven/callback for Unity, in both your game config and Studio.",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#loopback-literal",
+      "action": "fix-config"
+    }
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

@@ -10,7 +10,8 @@
     "outcome": "invalid-manifest",
     "exit": 1,
     "summary": "haiven.toml is not valid TOML or does not match the project schema.",
-    "fix": "Fix haiven.toml; `haiven schema project` prints its schema."
+    "fix": "Fix haiven.toml; `haiven schema project` prints its schema.",
+    "surfaces": []
   },
   "diagnostics": [],
   "next": [],

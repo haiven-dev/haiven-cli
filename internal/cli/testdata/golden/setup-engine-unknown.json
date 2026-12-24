@@ -1,0 +1,21 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "setup",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {},
+  "diagnostics": [
+    {
+      "code": "setup-engine-unknown",
+      "severity": "error",
+      "message": "no engine detected in the project; pass --engine with one of: unity, unreal, godot-gdscript, godot-dotnet, dotnet, js, cpp",
+      "path": ".",
+      "fix": "Pass --engine unity|unreal|godot-gdscript|godot-dotnet|dotnet|js|cpp."
+    }
+  ],
+  "next": [
+    "haiven help setup"
+  ],
+  "truncated": false
+}

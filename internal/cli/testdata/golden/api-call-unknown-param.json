@@ -13,6 +13,8 @@
       "fix": "Run `haiven api list --surface <surface>` and check the operation's parameters."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help api call"
+  ],
   "truncated": false
 }

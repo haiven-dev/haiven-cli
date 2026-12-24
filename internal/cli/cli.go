@@ -305,6 +305,7 @@ func longestGroupPrefix(args []string) (string, string) {
 
 // emit prints the envelope and returns its exit code.
 func emit(e Env, jsonMode bool, out *result.Envelope, human func(io.Writer)) int {
+	out.EnsureNext()
 	if jsonMode {
 		if err := out.WriteJSON(e.Stdout); err != nil {
 			return int(result.ExitInternal)
@@ -347,6 +348,8 @@ var commands []*command
 type group struct {
 	name    string
 	summary string
+	// command marks a group whose name is also a command.
+	command bool
 }
 
 // groups is the group table. Every command whose name has a space belongs

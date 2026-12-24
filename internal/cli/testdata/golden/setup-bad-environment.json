@@ -1,0 +1,20 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "setup",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {},
+  "diagnostics": [
+    {
+      "code": "invalid-flag",
+      "severity": "error",
+      "message": "--environment \"production\" is not accepted; download the config from Studio at https://haiven.gg; usage: haiven setup [--engine unity|unreal|godot-gdscript|godot-dotnet|dotnet|js|cpp] [--config file] [--project dir] [--sdk-version version]",
+      "fix": "Run `haiven help <command>` for the accepted flags."
+    }
+  ],
+  "next": [
+    "haiven help setup"
+  ],
+  "truncated": false
+}

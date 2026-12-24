@@ -1,0 +1,41 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "explain",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "code": "invalid_handoff_request",
+    "kind": "api",
+    "summary": "Haiven refused the sign-in because the redirect URI is not registered on this integration.",
+    "fix": "Copy the redirect from your game config into Studio > SDK > Sign-in, or run haiven setup check --online.",
+    "surfaces": [
+      "rest"
+    ],
+    "surface": "rest",
+    "reasons": [
+      "redirect_not_allowed",
+      "integration_unknown",
+      "environment_mismatch",
+      "game_credentials_disabled",
+      "redirect_uris_not_configured",
+      "completion_unsupported",
+      "screen_hint_unsupported",
+      "instructions_not_configured",
+      "state_invalid",
+      "code_challenge_invalid",
+      "game_unavailable"
+    ],
+    "guidance": {
+      "id": "sign-in.redirect-not-registered",
+      "what": "Haiven refused the sign-in because the redirect URI is not registered on this integration.",
+      "cause": "The game's redirect differs from the studio's list (port, path, localhost instead of 127.0.0.1), or the integration was not created in Studio at https://haiven.gg.",
+      "next_step": "Copy the redirect from your game config into Studio > SDK > Sign-in, or run haiven setup check --online.",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#redirect-not-registered",
+      "action": "fix-config"
+    }
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

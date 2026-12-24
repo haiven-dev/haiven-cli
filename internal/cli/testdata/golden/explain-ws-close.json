@@ -1,0 +1,28 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "explain",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "code": "1008:unauthorized",
+    "kind": "api",
+    "summary": "Haiven refused the player's access token.",
+    "fix": "Sign the player in again. If it keeps failing, use the integration and config from Studio at https://haiven.gg.",
+    "surfaces": [
+      "ws-close"
+    ],
+    "surface": "ws-close",
+    "guidance": {
+      "id": "credential.refused",
+      "what": "Haiven refused the player's access token.",
+      "cause": "The token is missing, malformed, revoked, or was issued for a Studio other than https://haiven.gg.",
+      "next_step": "Sign the player in again. If it keeps failing, use the integration and config from Studio at https://haiven.gg.",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#credential-refused",
+      "action": "sign-in-again"
+    }
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

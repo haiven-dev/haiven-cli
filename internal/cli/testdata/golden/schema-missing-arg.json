@@ -13,6 +13,8 @@
       "fix": "Run `haiven help <command>` for the usage line."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help schema"
+  ],
   "truncated": false
 }

@@ -13,6 +13,8 @@
       "fix": "Pass it with -p name=value (path), -q name=value (query) or -f name=value (form)."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help api call"
+  ],
   "truncated": false
 }

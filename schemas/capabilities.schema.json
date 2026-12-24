@@ -158,7 +158,16 @@
               "contract-artifact-unverified",
               "starter-unversioned-project",
               "starter-lock-changed",
-              "malformed-path-escape"
+              "malformed-path-escape",
+              "setup-config-missing",
+              "setup-config-invalid",
+              "setup-sdk-not-installed",
+              "setup-sdk-version-unsupported",
+              "setup-redirect-localhost",
+              "setup-redirect-not-registered",
+              "setup-integration-unknown",
+              "setup-environment-mismatch",
+              "setup-engine-unknown"
             ],
             "description": "Diagnostic code (closed vocabulary)."
           },

@@ -92,7 +92,16 @@
               "contract-artifact-unverified",
               "starter-unversioned-project",
               "starter-lock-changed",
-              "malformed-path-escape"
+              "malformed-path-escape",
+              "setup-config-missing",
+              "setup-config-invalid",
+              "setup-sdk-not-installed",
+              "setup-sdk-version-unsupported",
+              "setup-redirect-localhost",
+              "setup-redirect-not-registered",
+              "setup-integration-unknown",
+              "setup-environment-mismatch",
+              "setup-engine-unknown"
             ]
           },
           "severity": {
@@ -121,6 +130,14 @@
           "fix": {
             "type": "string",
             "description": "A command or action that resolves the diagnostic."
+          },
+          "guidance_id": {
+            "type": "string",
+            "description": "Stable error-guidance id; haiven explain prints the record. Ids are frozen like codes."
+          },
+          "docs_url": {
+            "type": "string",
+            "description": "Absolute docs page for the fix, on the docs host of the configured environment."
           }
         },
         "type": "object",

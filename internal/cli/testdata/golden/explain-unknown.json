@@ -9,8 +9,8 @@
     {
       "code": "unknown-code",
       "severity": "error",
-      "message": "\"no-such-code\" is not an outcome or diagnostic code",
-      "fix": "Run `haiven schema result` for the outcome and diagnostic enums."
+      "message": "\"no-such-code\" is not a CLI outcome or diagnostic code, nor an API or SDK error code this release knows",
+      "fix": "Run `haiven capabilities` for the CLI codes; an API or SDK code minted after this release is not known to it."
     }
   ],
   "next": [

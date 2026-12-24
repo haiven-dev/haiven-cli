@@ -13,6 +13,8 @@
       "fix": "Pass --body with a JSON document, @file or @- for stdin."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help api call"
+  ],
   "truncated": false
 }

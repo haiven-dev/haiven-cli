@@ -14,6 +14,8 @@
       "fix": "Check the --openapi or HAIVEN_OPENAPI value and network access."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven explain openapi-unavailable"
+  ],
   "truncated": false
 }

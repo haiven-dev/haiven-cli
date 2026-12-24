@@ -1,0 +1,41 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "explain",
+  "ok": true,
+  "code": "ok",
+  "kit_version": "1.2.3",
+  "data": {
+    "code": "invalid_handoff_request",
+    "kind": "api",
+    "summary": "Haiven refused to start the sign-in handoff.",
+    "fix": "Run haiven setup check --online to see which value is wrong, then fix it in your game config or in Studio.",
+    "surfaces": [
+      "rest"
+    ],
+    "surface": "rest",
+    "reasons": [
+      "redirect_not_allowed",
+      "integration_unknown",
+      "environment_mismatch",
+      "game_credentials_disabled",
+      "redirect_uris_not_configured",
+      "completion_unsupported",
+      "screen_hint_unsupported",
+      "instructions_not_configured",
+      "state_invalid",
+      "code_challenge_invalid",
+      "game_unavailable"
+    ],
+    "guidance": {
+      "id": "sign-in.handoff-request-invalid",
+      "what": "Haiven refused to start the sign-in handoff.",
+      "cause": "The integration id or redirect URI in the game config does not match an integration at https://haiven.gg.",
+      "next_step": "Run haiven setup check --online to see which value is wrong, then fix it in your game config or in Studio.",
+      "docs_url": "https://docs.haiven.gg/troubleshooting/sign-in#handoff-request-invalid",
+      "action": "fix-config"
+    }
+  },
+  "diagnostics": [],
+  "next": [],
+  "truncated": false
+}

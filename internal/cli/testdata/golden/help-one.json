@@ -8,8 +8,8 @@
     "commands": [
       {
         "name": "explain",
-        "usage": "haiven explain <code>",
-        "summary": "Explain an outcome or diagnostic code and its fix.",
+        "usage": "haiven explain <code> [--surface rest|http-status|ws|ws-close|sdk] [--reason reason]",
+        "summary": "Explain a CLI outcome or diagnostic code, or an API or SDK error code, and what to do next.",
         "network": false,
         "reads_project": false
       }

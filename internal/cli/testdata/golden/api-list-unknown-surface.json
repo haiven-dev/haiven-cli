@@ -13,6 +13,8 @@
       "fix": "Run `haiven help <command>` for the accepted flags."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help api list"
+  ],
   "truncated": false
 }

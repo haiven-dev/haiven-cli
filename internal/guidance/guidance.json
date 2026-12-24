@@ -1,0 +1,3268 @@
+{
+  "schema": "haiven.dev/guidance/v0",
+  "errors": {
+    "categories": [
+      {
+        "guidance": "request.invalid-field",
+        "id": "validation"
+      },
+      {
+        "guidance": "permission.denied",
+        "id": "permission"
+      },
+      {
+        "guidance": "request.not-found",
+        "id": "not-found"
+      },
+      {
+        "guidance": "request.conflict",
+        "id": "conflict"
+      },
+      {
+        "guidance": "account.action-required",
+        "id": "account"
+      },
+      {
+        "guidance": "server.error",
+        "id": "server"
+      }
+    ],
+    "fallback": "unknown-code",
+    "guidance_version": "v0",
+    "map": [
+      {
+        "code": "unauthorized",
+        "guidance": "credential.refused",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "forbidden",
+        "guidance": "permission.forbidden",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.handoff-request-invalid",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.redirect-not-registered",
+        "reason": "redirect_not_allowed",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.integration-unknown",
+        "reason": "integration_unknown",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.environment-mismatch",
+        "reason": "environment_mismatch",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.game-credentials-disabled",
+        "reason": "game_credentials_disabled",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.redirect-uris-not-configured",
+        "reason": "redirect_uris_not_configured",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.completion-unsupported",
+        "reason": "completion_unsupported",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.screen-hint-unsupported",
+        "reason": "screen_hint_unsupported",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.instructions-not-configured",
+        "reason": "instructions_not_configured",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.state-invalid",
+        "reason": "state_invalid",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.code-challenge-invalid",
+        "reason": "code_challenge_invalid",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_request",
+        "guidance": "sign-in.game-unavailable",
+        "reason": "game_unavailable",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "unsupported_pkce",
+        "guidance": "sign-in.pkce-unsupported",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_handoff_code",
+        "guidance": "sign-in.handoff-code-invalid",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "handoff_session_expired",
+        "guidance": "sign-in.handoff-session-expired",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "handoff_unavailable",
+        "guidance": "sign-in.handoff-unavailable",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "auth_unavailable",
+        "guidance": "server.auth-unavailable",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "game_access_required",
+        "guidance": "access.game-access-required",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_app_id",
+        "guidance": "config.app-id-invalid",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "app_in_review",
+        "guidance": "access.app-in-review",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "rate_limited",
+        "guidance": "request.rate-limited",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "internal_error",
+        "guidance": "server.internal-error",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "resource_not_found",
+        "guidance": "request.resource-not-found",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "not_channel_member",
+        "guidance": "realtime.not-channel-member",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "client_closed_request",
+        "guidance": "request.client-closed",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "relay_unavailable",
+        "guidance": "realtime.relay-unavailable",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "parental_consent_denied",
+        "guidance": "account.parental-consent-denied",
+        "surface": "rest",
+        "via": "code"
+      },
+      {
+        "code": "invalid_token",
+        "guidance": "credential.refused",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "expired_token",
+        "guidance": "credential.expired",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "unauthorized",
+        "guidance": "credential.refused",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "forbidden",
+        "guidance": "permission.forbidden",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "invalid_payload",
+        "guidance": "realtime.payload-invalid",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "unknown_message_type",
+        "guidance": "realtime.message-type-unknown",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "not_channel_member",
+        "guidance": "realtime.not-channel-member",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "rate_limited",
+        "guidance": "request.rate-limited",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "relay_unavailable",
+        "guidance": "realtime.relay-unavailable",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "client_closed_request",
+        "guidance": "request.client-closed",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "internal_error",
+        "guidance": "server.internal-error",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "parental_consent_denied",
+        "guidance": "account.parental-consent-denied",
+        "surface": "ws",
+        "via": "code"
+      },
+      {
+        "code": "1008:unauthorized",
+        "guidance": "credential.refused",
+        "surface": "ws-close",
+        "via": "code"
+      },
+      {
+        "code": "1008:credential_revoked",
+        "guidance": "credential.revoked",
+        "surface": "ws-close",
+        "via": "code"
+      },
+      {
+        "code": "1008:parental_consent_denied",
+        "guidance": "account.parental-consent-denied",
+        "surface": "ws-close",
+        "via": "code"
+      },
+      {
+        "code": "1011:internal_error",
+        "guidance": "server.internal-error",
+        "surface": "ws-close",
+        "via": "code"
+      },
+      {
+        "code": "1013:auth_unavailable",
+        "guidance": "server.auth-unavailable",
+        "surface": "ws-close",
+        "via": "code"
+      },
+      {
+        "code": "config_missing_integration_id",
+        "guidance": "config.integration-id-missing",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "config_invalid_base_url",
+        "guidance": "config.base-url-invalid",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "config_environment_unknown",
+        "guidance": "config.environment-unknown",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "environment_not_available",
+        "guidance": "config.environment-not-available",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "redirect_uri_localhost",
+        "guidance": "sign-in.loopback-literal",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "redirect_port_in_use",
+        "guidance": "sign-in.redirect-port-in-use",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "login_cancelled",
+        "guidance": "sign-in.cancelled",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "login_timeout",
+        "guidance": "sign-in.timed-out",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "callback_not_delivered",
+        "guidance": "sign-in.callback-not-delivered",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "state_mismatch",
+        "guidance": "sign-in.state-mismatch",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "invalid_credential",
+        "guidance": "sign-in.credential-invalid",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "realtime_opened_before_connect",
+        "guidance": "realtime.opened-before-connect",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "main_thread_required",
+        "guidance": "config.main-thread-required",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "transport_unreachable",
+        "guidance": "network.unreachable",
+        "surface": "sdk",
+        "via": "code"
+      },
+      {
+        "code": "401",
+        "guidance": "credential.refused",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "403",
+        "guidance": "permission.forbidden",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "404",
+        "guidance": "request.resource-not-found",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "429",
+        "guidance": "request.rate-limited",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "500",
+        "guidance": "server.internal-error",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "502",
+        "guidance": "server.unavailable",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "503",
+        "guidance": "server.unavailable",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "code": "504",
+        "guidance": "server.unavailable",
+        "surface": "http-status",
+        "via": "code"
+      },
+      {
+        "category": "validation",
+        "code": "bad_request",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_json",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "failed_to_decode_json",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "request_body_too_large",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "media_rejected",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "media_too_large",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_form_request",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "username_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "username_or_email_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "username_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "display_name_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "date_of_birth_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "date_of_birth_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "email_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "email_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "early_access_code_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "early_access_code_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "password_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "password_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "new_password_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "previous_password_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "token_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "validation_secret_mismatch",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_channel_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_community_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_before_community_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_parent_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_before_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_member_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_group_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_group_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_user_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_limit",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_community_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_channel_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "content_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "content_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "client_message_id_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "dm_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "friend_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "report_reason_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "report_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "block_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_scope",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_resource_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_role_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_role_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "no_permissions_provided",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unknown_permission",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unknown_availability",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_status_emoji",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "status_text_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_emoji",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "bio_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "headline_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_visibility",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "image_fields_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_image_type",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unsupported_content_type",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_invite_code",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "community_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_studio_id",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unable_to_parse_quantity",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "quantity_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "member_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_link",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "studio_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "app_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "build_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "user_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "hook_name_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_hook_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_file_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_status_type",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "studio_slug_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "player_name_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "steam_id_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invite_code_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "confirmation_code_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "avatar_frame_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_app_name",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "release_day_required",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_join_policy",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_channel_audience",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_reason",
+        "guidance": "request.invalid-field",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_channel_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_community_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_before_community_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_parent_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_before_message_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_member_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_group_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_group_name",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_user_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_limit",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_community_name",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_channel_name",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "content_required",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "content_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "client_message_id_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "dm_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "report_reason_invalid",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "report_self_forbidden",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_scope",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_resource_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_role_id",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_role_name",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "no_permissions_provided",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unknown_permission",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "unknown_availability",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_status_emoji",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "status_text_too_long",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "validation",
+        "code": "invalid_emoji",
+        "guidance": "request.invalid-field",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_community_owner",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_community_member",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_message_author",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_friends",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "message_not_accessible",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "permission_not_in_scope",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "user_not_member",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "role_not_in_scope",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "role_not_owned",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "system_role_forbidden",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "emoji_not_owned",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "avatar_frame_not_owned",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "purchase_unavailable",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "reward_not_eligible",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "community_invite_only",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "app_not_published",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "app_not_approved",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "owner_not_eligible",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "admin_studio_invites_disabled",
+        "guidance": "permission.denied",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_community_owner",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_community_member",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_message_author",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "not_friends",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "message_not_accessible",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "permission_not_in_scope",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "user_not_member",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "role_not_in_scope",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "role_not_owned",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "system_role_forbidden",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "emoji_not_owned",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "permission",
+        "code": "peer_not_in_session",
+        "guidance": "permission.denied",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "message_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "token_expired_or_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "request_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "user_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "role_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "invite_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "steam_app_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "session_not_found",
+        "guidance": "request.not-found",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "room_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "message_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "request_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "user_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "role_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "not-found",
+        "code": "session_not_found",
+        "guidance": "request.not-found",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "resource_already_exists",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "user_exists",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "email_exists",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "passwords_match",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "legal_version_exists",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "client_message_id_conflict",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "cannot_remove_owner",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "report_limit_reached",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "reaction_limit_reached",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "unable_to_delete_invite",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "unable_to_create_codes",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "studio_name_exists",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "stale_purchase_revision",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "purchase_in_progress",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "accept_before_expired",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "reward_already_claimed",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "reward_claim_conflict",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "identity_already_linked",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "provider_already_linked",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "password_already_set",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "already_on_waitlist",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "invite_already_redeemed",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "session_full",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "session_locked",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "kicked_from_session",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "already_in_session",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "connection_not_bound",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "session_update_refused",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "official_community_must_stay_public",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "community_open",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "already_community_member",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "join_request_pending",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "official_name_reserved",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "studio_owner_changed",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "last_super_admin",
+        "guidance": "request.conflict",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "client_message_id_conflict",
+        "guidance": "request.conflict",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "cannot_remove_owner",
+        "guidance": "request.conflict",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "conflict",
+        "code": "report_limit_reached",
+        "guidance": "request.conflict",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "user_unverified",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "challenge_unsupported",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "challenge_session_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "challenge_field_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "dev_eula_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "legal_version_stale",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "email_not_verified",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "federation_provider_invalid",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "federation_state_invalid",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "federation_exchange_failed",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "continuation_invalid",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "email_registered_with_sso",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "email_registered_with_password",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "last_sign_in_method",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "jurisdiction_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "jurisdiction_invalid",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_verification_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "parental_consent_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "jurisdiction_prohibited",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "own_age_verification_required",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "child_lite_access_available",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_no_pending_challenge",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_no_active_session",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_vendor_rejected",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_jurisdiction_unknown",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_already_classified",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_details_on_file",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_retry_not_yet",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_gate_nothing_to_retry",
+        "guidance": "account.action-required",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "age_verification_required",
+        "guidance": "account.action-required",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "parental_consent_required",
+        "guidance": "account.action-required",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "jurisdiction_prohibited",
+        "guidance": "account.action-required",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "own_age_verification_required",
+        "guidance": "account.action-required",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "account",
+        "code": "child_lite_access_available",
+        "guidance": "account.action-required",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "user_creation_failed",
+        "guidance": "server.error",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "logout_failed",
+        "guidance": "server.error",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "federation_unavailable",
+        "guidance": "server.error",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "age_assurance_unavailable",
+        "guidance": "server.error",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "email_send_failed",
+        "guidance": "server.error",
+        "surface": "rest",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "db_failed",
+        "guidance": "server.error",
+        "surface": "ws",
+        "via": "category"
+      },
+      {
+        "category": "server",
+        "code": "age_assurance_unavailable",
+        "guidance": "server.error",
+        "surface": "ws",
+        "via": "category"
+      }
+    ],
+    "records": [
+      {
+        "action": "sign-in-again",
+        "cause": "The token is missing, malformed, revoked, or was issued for a Studio other than https://haiven.gg.",
+        "docs": "/troubleshooting/sign-in#credential-refused",
+        "id": "credential.refused",
+        "next_step": "Sign the player in again. If it keeps failing, use the integration and config from Studio at https://haiven.gg.",
+        "what": "Haiven refused the player's access token."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The token outlived its lifetime while the game was running.",
+        "docs": "/troubleshooting/sign-in#credential-expired",
+        "id": "credential.expired",
+        "next_step": "Supply a fresh token; the SDK re-authenticates on the same socket. If the player has no valid credential, sign them in again.",
+        "what": "The player's access token has expired."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The player signed out elsewhere, an administrator revoked the game credential, or the integration was removed.",
+        "docs": "/troubleshooting/sign-in#credential-revoked",
+        "id": "credential.revoked",
+        "next_step": "Clear the saved credential and sign the player in again.",
+        "what": "Haiven closed the socket because the player's credential was revoked."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The integration id or redirect URI in the game config does not match an integration at https://haiven.gg.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#handoff-request-invalid",
+        "id": "sign-in.handoff-request-invalid",
+        "next_step": "Run haiven setup check --online to see which value is wrong, then fix it in your game config or in Studio.",
+        "studio": "sdk.sign-in",
+        "what": "Haiven refused to start the sign-in handoff."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The game's redirect differs from the studio's list (port, path, localhost instead of 127.0.0.1), or the integration was not created in Studio at https://haiven.gg.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#redirect-not-registered",
+        "id": "sign-in.redirect-not-registered",
+        "next_step": "Copy the redirect from your game config into Studio > SDK > Sign-in, or run haiven setup check --online.",
+        "studio": "sdk.sign-in",
+        "what": "Haiven refused the sign-in because the redirect URI is not registered on this integration."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The integration id was mistyped, deleted, or copied from a Studio other than https://haiven.gg.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#integration-unknown",
+        "id": "sign-in.integration-unknown",
+        "next_step": "Copy the integration id from Studio > SDK into your game config.",
+        "studio": "sdk.integration",
+        "what": "Haiven does not know the integration id the game sent."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The game config and the integration id do not both come from Studio at https://haiven.gg.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#environment-mismatch",
+        "id": "sign-in.environment-mismatch",
+        "next_step": "Download the config from Studio at https://haiven.gg, or create the integration there, and use that config.",
+        "studio": "sdk.integration",
+        "what": "The integration was not created in Studio at https://haiven.gg."
+      },
+      {
+        "action": "wait",
+        "cause": "Game sign-in is not enabled for the integration in Studio at https://haiven.gg.",
+        "docs": "/troubleshooting/sign-in#game-credentials-disabled",
+        "id": "sign-in.game-credentials-disabled",
+        "next_step": "Create the integration in Studio at https://haiven.gg and use the config it downloads. If sign-in is not open there yet, wait until Haiven enables it.",
+        "what": "https://haiven.gg does not issue game credentials to studio-registered integrations yet."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The integration was created without a redirect, or every redirect was removed.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#redirect-uris-not-configured",
+        "id": "sign-in.redirect-uris-not-configured",
+        "next_step": "Register your game's redirect, for example the engine default loopback, in Studio > SDK > Sign-in.",
+        "studio": "sdk.sign-in",
+        "what": "The integration has no redirect URIs registered."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A custom sign-in flow sent a completion value other than redirect or copy.",
+        "docs": "/troubleshooting/sign-in#completion-unsupported",
+        "id": "sign-in.completion-unsupported",
+        "next_step": "Use the SDK's handoff, which sends completion=redirect.",
+        "what": "The sign-in request asked for a completion mode Haiven does not support."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A custom sign-in flow set screen_hint to a value other than signup.",
+        "docs": "/troubleshooting/sign-in#screen-hint-unsupported",
+        "id": "sign-in.screen-hint-unsupported",
+        "next_step": "Remove screen_hint, or set it to signup to open the sign-up screen.",
+        "what": "The sign-in request carried a screen hint Haiven does not support."
+      },
+      {
+        "action": "fix-config",
+        "cause": "Studio-registered integrations support redirect completion only.",
+        "docs": "/troubleshooting/sign-in#instructions-not-configured",
+        "id": "sign-in.instructions-not-configured",
+        "next_step": "Use redirect completion, which is what the SDK's handoff sends.",
+        "what": "The sign-in request asked for copy completion, which this integration does not support."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A custom sign-in flow sent a state outside 16 to 512 bytes.",
+        "docs": "/troubleshooting/sign-in#state-invalid",
+        "id": "sign-in.state-invalid",
+        "next_step": "Use the SDK's handoff, which generates a valid random state, or send 16 to 512 bytes.",
+        "what": "The sign-in request's state is too short or too long."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A custom sign-in flow sent a challenge that is not 43 to 128 unreserved characters.",
+        "docs": "/troubleshooting/sign-in#code-challenge-invalid",
+        "id": "sign-in.code-challenge-invalid",
+        "next_step": "Use the SDK's handoff, which sends a valid S256 challenge.",
+        "what": "The sign-in request's PKCE code challenge is malformed."
+      },
+      {
+        "action": "wait",
+        "cause": "The game does not exist, is not published yet, or is hidden from this player.",
+        "docs": "/troubleshooting/sign-in#game-unavailable",
+        "id": "sign-in.game-unavailable",
+        "next_step": "Check the game's visibility and the player's access in Studio, then sign in again.",
+        "studio": "app.access",
+        "what": "The game behind this integration is not available to this player."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A custom sign-in flow sent plain PKCE or no challenge method.",
+        "docs": "/troubleshooting/sign-in#pkce-unsupported",
+        "id": "sign-in.pkce-unsupported",
+        "next_step": "Use the SDK's handoff, which always sends S256, or send code_challenge_method=S256.",
+        "what": "Haiven refused the sign-in because the PKCE challenge method is not S256."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The code was already used, expired after sixty seconds, or was exchanged with a different redirect, integration or verifier than it was issued for. A failed exchange consumes the code.",
+        "cli": "haiven setup check --online",
+        "docs": "/troubleshooting/sign-in#handoff-code-invalid",
+        "id": "sign-in.handoff-code-invalid",
+        "next_step": "Start a new sign-in. If it fails every time, check that the redirect in your game config matches the one registered in Studio exactly.",
+        "what": "Haiven refused the one-use sign-in code."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The player's web session ended before the game exchanged the code.",
+        "docs": "/troubleshooting/sign-in#handoff-session-expired",
+        "id": "sign-in.handoff-session-expired",
+        "next_step": "Start a new sign-in; the player signs in on the web page again.",
+        "what": "The Haiven session behind this sign-in has expired."
+      },
+      {
+        "action": "retry",
+        "cause": "The handoff is disabled for https://haiven.gg or a dependency is down.",
+        "docs": "/troubleshooting/sign-in#handoff-unavailable",
+        "id": "sign-in.handoff-unavailable",
+        "next_step": "Retry later. If it persists, check https://haiven.gg or report it to Haiven.",
+        "what": "Game sign-in is not available right now."
+      },
+      {
+        "action": "fix-config",
+        "cause": "Redirect URIs are compared byte for byte, and localhost can resolve to IPv6 or be intercepted.",
+        "cli": "haiven setup check",
+        "docs": "/troubleshooting/sign-in#loopback-literal",
+        "id": "sign-in.loopback-literal",
+        "next_step": "Use the engine's default redirect, for example http://127.0.0.1:47615/haiven/callback for Unity, in both your game config and Studio.",
+        "what": "The redirect URI uses localhost instead of a literal loopback address."
+      },
+      {
+        "action": "fix-config",
+        "cause": "Another process, often a second copy of the game or the editor, is already using the port.",
+        "docs": "/troubleshooting/sign-in#redirect-port-in-use",
+        "id": "sign-in.redirect-port-in-use",
+        "next_step": "Close the other process, or pick another port and register the new redirect in Studio as well as in your game config.",
+        "what": "The SDK could not listen on the redirect's loopback port."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The player closed the sign-in page or denied the request.",
+        "docs": "/troubleshooting/sign-in#cancelled",
+        "id": "sign-in.cancelled",
+        "next_step": "Offer the player a way to start sign-in again.",
+        "what": "The player cancelled sign-in."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "The player left the sign-in page open, or the browser never returned to the game.",
+        "docs": "/troubleshooting/sign-in#timed-out",
+        "id": "sign-in.timed-out",
+        "next_step": "Start sign-in again. If the browser never returns, see the callback-not-delivered guidance.",
+        "what": "Sign-in did not finish in time."
+      },
+      {
+        "action": "fix-config",
+        "cause": "Nothing in the game receives the redirect: no loopback listener is running, the custom URL scheme is not registered, or a firewall blocks the port.",
+        "cli": "haiven setup check",
+        "docs": "/troubleshooting/sign-in#callback-not-delivered",
+        "id": "sign-in.callback-not-delivered",
+        "next_step": "Make sure the game listens on the configured redirect before it opens the sign-in page, then run haiven setup check.",
+        "what": "The sign-in redirect never reached the game."
+      },
+      {
+        "action": "sign-in-again",
+        "cause": "A stale or second callback arrived, two sign-ins ran at once, or the callback was forged.",
+        "docs": "/troubleshooting/sign-in#state-mismatch",
+        "id": "sign-in.state-mismatch",
+        "next_step": "Start a new sign-in and run only one at a time; the SDK never exchanges a code whose state does not match.",
+        "what": "The sign-in callback's state does not match the sign-in the game started."
+      },
+      {
+        "action": "report",
+        "cause": "The response was not a Haiven exchange response, often because a proxy or the wrong API base URL answered.",
+        "docs": "/troubleshooting/sign-in#credential-invalid",
+        "id": "sign-in.credential-invalid",
+        "next_step": "Check that the API base URL is https://haiven.gg/v0, then sign in again. Report it if that URL is already in use.",
+        "what": "The sign-in exchange returned a credential the SDK cannot use."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The player lacks the role or membership the operation needs.",
+        "docs": "/troubleshooting/requests#forbidden",
+        "id": "permission.forbidden",
+        "next_step": "Check the player's roles in Studio, or hide the action for players who cannot use it.",
+        "what": "The player is signed in but not allowed to do this."
+      },
+      {
+        "action": "wait",
+        "cause": "The game is gated, for example by early access, and this player has not been granted access.",
+        "docs": "/troubleshooting/requests#game-access-required",
+        "id": "access.game-access-required",
+        "next_step": "Grant the player access in Studio, or show them how to get it.",
+        "studio": "app.access",
+        "what": "The player does not have access to this game yet."
+      },
+      {
+        "action": "wait",
+        "cause": "Haiven is reviewing the app; some operations stay closed until review finishes.",
+        "docs": "/troubleshooting/requests#app-in-review",
+        "id": "access.app-in-review",
+        "next_step": "Wait for the review to finish; Studio shows its status.",
+        "studio": "app.review",
+        "what": "The app is in review and cannot do this yet."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The app id was mistyped or copied from a Studio other than https://haiven.gg.",
+        "docs": "/troubleshooting/config#app-id-invalid",
+        "id": "config.app-id-invalid",
+        "next_step": "Copy the app id from Studio into your game config.",
+        "studio": "app.settings",
+        "what": "Haiven does not recognise the app id."
+      },
+      {
+        "action": "wait",
+        "cause": "The player is under the age that needs consent and consent was refused.",
+        "docs": "/troubleshooting/account#parental-consent-denied",
+        "id": "account.parental-consent-denied",
+        "next_step": "Tell the player they cannot use online features; do not retry.",
+        "what": "The player's parent or guardian declined consent."
+      },
+      {
+        "action": "retry",
+        "cause": "The game sent too many requests or messages in a short time.",
+        "docs": "/troubleshooting/requests#rate-limited",
+        "id": "request.rate-limited",
+        "next_step": "Back off and retry later; honour Retry-After when the response carries it.",
+        "what": "Haiven is limiting how fast this client may send."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The id is wrong, the resource was deleted, or it belongs to a Studio other than https://haiven.gg.",
+        "docs": "/troubleshooting/requests#resource-not-found",
+        "id": "request.resource-not-found",
+        "next_step": "Check the id the game sent and that the config came from Studio at https://haiven.gg.",
+        "what": "The requested resource does not exist."
+      },
+      {
+        "action": "retry",
+        "cause": "The client closed the connection or cancelled the request.",
+        "docs": "/troubleshooting/requests#client-closed",
+        "id": "request.client-closed",
+        "next_step": "Retry if the result is still needed.",
+        "what": "The request was abandoned before Haiven answered."
+      },
+      {
+        "action": "report",
+        "cause": "The payload does not match the frame type's published shape.",
+        "docs": "/troubleshooting/realtime#payload-invalid",
+        "id": "realtime.payload-invalid",
+        "next_step": "Send frames through the SDK's typed helpers, and update the SDK if you build frames yourself.",
+        "what": "Haiven could not read a frame the game sent."
+      },
+      {
+        "action": "report",
+        "cause": "The type is not in the published vocabulary, or it is a server-only type.",
+        "docs": "/troubleshooting/realtime#message-type-unknown",
+        "id": "realtime.message-type-unknown",
+        "next_step": "Use a frame type from the SDK; the socket stays usable.",
+        "what": "Haiven refused a frame type a client may not send."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The game used a channel id the player has not joined or cannot see.",
+        "docs": "/troubleshooting/realtime#not-channel-member",
+        "id": "realtime.not-channel-member",
+        "next_step": "Join the channel first, or check the channel id in your game config.",
+        "what": "The player is not a member of this channel."
+      },
+      {
+        "action": "retry",
+        "cause": "The relay that carries peer traffic is restarting or overloaded.",
+        "docs": "/troubleshooting/realtime#relay-unavailable",
+        "id": "realtime.relay-unavailable",
+        "next_step": "Retry with backoff.",
+        "what": "The realtime relay is not available right now."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A send or session call ran before the SDK's connect finished.",
+        "docs": "/troubleshooting/realtime#opened-before-connect",
+        "id": "realtime.opened-before-connect",
+        "next_step": "Wait for the connected or authenticated event before sending.",
+        "what": "The game used realtime before the socket connected."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The config file was not loaded, or the integration_id key is empty.",
+        "cli": "haiven setup check",
+        "docs": "/troubleshooting/config#integration-id-missing",
+        "id": "config.integration-id-missing",
+        "next_step": "Download the config for your engine from Studio > SDK, or set integration_id, then run haiven setup check.",
+        "studio": "sdk.config",
+        "what": "The SDK config has no integration id."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The override is not absolute, uses http, or is missing the version prefix.",
+        "cli": "haiven setup check",
+        "docs": "/troubleshooting/config#base-url-invalid",
+        "id": "config.base-url-invalid",
+        "next_step": "Remove api_base_url to use https://haiven.gg/v0, or set an absolute https URL ending in /v0.",
+        "what": "The API base URL override is not a valid https URL."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A value in the config downloaded from Studio at https://haiven.gg was changed.",
+        "cli": "haiven setup check",
+        "docs": "/troubleshooting/config#environment-unknown",
+        "id": "config.environment-unknown",
+        "next_step": "Download the config again from Studio at https://haiven.gg and do not change it.",
+        "what": "The config is not one this SDK accepts."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The config names a site Haiven has not opened.",
+        "docs": "/troubleshooting/config#environment-not-available",
+        "id": "config.environment-not-available",
+        "next_step": "Use the config from Studio at https://haiven.gg.",
+        "what": "This Haiven site is not available to games yet."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The call was made from a background task or a network callback.",
+        "docs": "/troubleshooting/config#main-thread-required",
+        "id": "config.main-thread-required",
+        "next_step": "Dispatch the call to the main thread, for example from Update in Unity.",
+        "what": "An SDK call that must run on the engine's main thread ran on another thread."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The package, addon or plugin is missing or failed to import.",
+        "cli": "haiven setup",
+        "docs": "/troubleshooting/install#sdk-not-installed",
+        "id": "install.sdk-not-installed",
+        "next_step": "Install the recommended package for your engine with haiven setup, then reopen the project.",
+        "what": "The Haiven SDK is not installed in this project."
+      },
+      {
+        "action": "retry",
+        "cause": "There is no network, DNS failed, a proxy or firewall blocked the request, or the host is not https://haiven.gg.",
+        "docs": "/troubleshooting/config#network-unreachable",
+        "id": "network.unreachable",
+        "next_step": "Check the network and that the config is the one from Studio at https://haiven.gg, then retry.",
+        "what": "The SDK could not reach Haiven."
+      },
+      {
+        "action": "retry",
+        "cause": "The authentication service is briefly unavailable; the credential itself may be fine.",
+        "docs": "/troubleshooting/sign-in#auth-unavailable",
+        "id": "server.auth-unavailable",
+        "next_step": "Retry with backoff; do not sign the player out.",
+        "what": "Haiven could not check the player's credential right now."
+      },
+      {
+        "action": "report",
+        "cause": "A server fault, not something the game did.",
+        "docs": "/troubleshooting/requests#internal-error",
+        "id": "server.internal-error",
+        "next_step": "Retry once. If it persists, report it to Haiven with the request id.",
+        "what": "Haiven hit an internal error."
+      },
+      {
+        "action": "retry",
+        "cause": "The service is restarting, overloaded, or a gateway could not reach it.",
+        "docs": "/troubleshooting/requests#unavailable",
+        "id": "server.unavailable",
+        "next_step": "Retry with backoff.",
+        "what": "Haiven is temporarily unavailable."
+      },
+      {
+        "action": "fix-config",
+        "cause": "A value the game sent is empty, too long, malformed, or not allowed.",
+        "docs": "/troubleshooting/requests#invalid-field",
+        "id": "request.invalid-field",
+        "next_step": "Check the field the code names against the API reference and send a valid value.",
+        "what": "Haiven refused the request because a field is missing or invalid."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The player does not own it, is not a member, or lacks the needed role.",
+        "docs": "/troubleshooting/requests#permission-denied",
+        "id": "permission.denied",
+        "next_step": "Hide or disable the action for players who cannot use it.",
+        "what": "The player is not allowed to act on this resource."
+      },
+      {
+        "action": "fix-config",
+        "cause": "The id is wrong, the item was removed, or it belongs to a Studio other than https://haiven.gg.",
+        "docs": "/troubleshooting/requests#not-found",
+        "id": "request.not-found",
+        "next_step": "Refresh the game's data and check the id it sent.",
+        "what": "Something the request refers to does not exist."
+      },
+      {
+        "action": "retry",
+        "cause": "It was already done, a limit was reached, or the state changed since the game read it.",
+        "docs": "/troubleshooting/requests#conflict",
+        "id": "request.conflict",
+        "next_step": "Refresh the state and decide whether to retry.",
+        "what": "The request conflicts with the current state."
+      },
+      {
+        "action": "wait",
+        "cause": "Verification, age assurance, consent, or a sign-in method change is pending.",
+        "docs": "/troubleshooting/account#action-required",
+        "id": "account.action-required",
+        "next_step": "Send the player to their Haiven account page to finish the pending step.",
+        "what": "The player's account needs an action before this can continue."
+      },
+      {
+        "action": "retry",
+        "cause": "A server-side dependency failed.",
+        "docs": "/troubleshooting/requests#server-error",
+        "id": "server.error",
+        "next_step": "Retry with backoff. If it persists, report it to Haiven.",
+        "what": "Haiven could not complete the request."
+      },
+      {
+        "action": "report",
+        "cause": "The code was added after this SDK was built.",
+        "docs": "/troubleshooting/errors#unknown-code",
+        "id": "unknown-code",
+        "next_step": "Keep the code in your logs and update the SDK; branch only on codes you know.",
+        "what": "Haiven returned a code this build does not know."
+      }
+    ]
+  },
+  "onboarding": {
+    "guidance_version": "v0",
+    "legacy_versions": [
+      "0.1.0-preview.1"
+    ],
+    "default_environment": "sandbox",
+    "url_templates": {
+      "exchange": "{origin}/v0/auth/handoff/exchange",
+      "realtime": "wss://{host}/v0/ws",
+      "rest": "{origin}/v0",
+      "sign_in": "{origin}/connect/game"
+    },
+    "environments": [
+      {
+        "available": true,
+        "docs_origin": "https://docs.sbx.haiven.gg",
+        "host": "sbx.haiven.gg",
+        "id": "sandbox",
+        "integration_environment": "sbx",
+        "origin": "https://sbx.haiven.gg",
+        "title": "Sandbox",
+        "rest": "https://sbx.haiven.gg/v0",
+        "realtime": "wss://sbx.haiven.gg/v0/ws",
+        "sign_in": "https://sbx.haiven.gg/connect/game",
+        "exchange": "https://sbx.haiven.gg/v0/auth/handoff/exchange",
+        "note": ""
+      },
+      {
+        "available": true,
+        "docs_origin": "https://docs.haiven.gg",
+        "host": "haiven.gg",
+        "id": "staging",
+        "integration_environment": "stg",
+        "note": "Game sign-in at https://haiven.gg/connect/game opens when Haiven enables it.",
+        "origin": "https://haiven.gg",
+        "title": "Staging",
+        "rest": "https://haiven.gg/v0",
+        "realtime": "wss://haiven.gg/v0/ws",
+        "sign_in": "https://haiven.gg/connect/game",
+        "exchange": "https://haiven.gg/v0/auth/handoff/exchange"
+      },
+      {
+        "available": false,
+        "id": "production",
+        "integration_environment": "prd",
+        "note": "Not open to games yet.",
+        "title": "Production",
+        "rest": "",
+        "realtime": "",
+        "sign_in": "",
+        "exchange": "",
+        "docs_origin": ""
+      }
+    ],
+    "config_keys": [
+      {
+        "description": "Copied from the config you download in Studio at https://haiven.gg. It selects every URL. Do not change it.",
+        "key": "environment",
+        "required": true
+      },
+      {
+        "description": "The public integration id from Studio > SDK.",
+        "key": "integration_id",
+        "required": true
+      },
+      {
+        "description": "The sign-in redirect, registered byte for byte on the integration.",
+        "key": "redirect_uri",
+        "required": true
+      },
+      {
+        "description": "The app id from Studio, for calls that name the app.",
+        "key": "app_id",
+        "required": false
+      },
+      {
+        "description": "An absolute https REST root ending in /v0 that overrides the URLs from the Studio config, for mirrors and proxies.",
+        "key": "api_base_url",
+        "required": false
+      }
+    ],
+    "engines": [
+      {
+        "config_file": {
+          "format": "json",
+          "path": "Assets/Resources/haiven.json"
+        },
+        "default_redirect": "http://127.0.0.1:47615/haiven/callback",
+        "id": "unity",
+        "install": {
+          "advanced": {
+            "id": "haiven-unity-core",
+            "file": "haiven-unity-core-{version}.tar.gz",
+            "kind": "binary",
+            "target": "unity"
+          },
+          "recommended": {
+            "id": "com.haiven.sdk-source",
+            "file": "com.haiven.sdk-{version}-source.tgz",
+            "kind": "source",
+            "target": "unity"
+          }
+        },
+        "sdk_target": "unity",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/unity#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "unity.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-unity --pattern com.haiven.sdk-{version}-source.tgz"
+            ],
+            "config_keys": [],
+            "docs": "/engines/unity#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "unity.install",
+            "title": "Download the source package and add it with Package Manager > Add package from tarball; Unity compiles it with the project. The haiven-unity-core binary is only the core assembly for a standalone .NET host and has no Unity components, so it is the advanced option."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine unity --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/unity#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "unity.configure",
+            "studio": "sdk.config",
+            "title": "Download the Unity config from Studio > SDK and save it as Assets/Resources/haiven.json."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine unity"
+            ],
+            "config_keys": [],
+            "docs": "/engines/unity#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "unity.verify",
+            "title": "Press Play and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "Unity"
+      },
+      {
+        "config_file": {
+          "format": "ini",
+          "path": "Config/DefaultGame.ini",
+          "section": "/Script/Haiven.HaivenSettings"
+        },
+        "default_redirect": "http://127.0.0.1:28823/haiven/callback",
+        "id": "unreal",
+        "install": {
+          "recommended": {
+            "id": "haiven-unreal-plugin-source",
+            "file": "haiven-unreal-plugin-{version}-source.zip",
+            "kind": "source",
+            "target": "unreal"
+          }
+        },
+        "sdk_target": "unreal",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/unreal#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "unreal.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-unreal --pattern haiven-unreal-plugin-{version}-source.zip",
+              "cmake -E make_directory Plugins",
+              "cmake -E chdir Plugins cmake -E tar xf ../haiven-unreal-plugin-{version}-source.zip"
+            ],
+            "config_keys": [],
+            "docs": "/engines/unreal#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "unreal.install",
+            "title": "Download the plugin source and extract it into your project's Plugins folder, which gives Plugins/Haiven, then enable the plugin."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine unreal --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/unreal#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "unreal.configure",
+            "studio": "sdk.config",
+            "title": "Copy the [/Script/Haiven.HaivenSettings] block from Studio > SDK into Config/DefaultGame.ini."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine unreal"
+            ],
+            "config_keys": [],
+            "docs": "/engines/unreal#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "unreal.verify",
+            "title": "Run the game and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "Unreal Engine"
+      },
+      {
+        "config_file": {
+          "format": "godot-cfg",
+          "path": "haiven.cfg",
+          "section": "haiven"
+        },
+        "default_redirect": "http://127.0.0.1:47620/haiven/callback",
+        "id": "godot-gdscript",
+        "install": {
+          "recommended": {
+            "id": "haiven-godot-addon-source",
+            "file": "haiven-godot-addon-{version}-source.zip",
+            "kind": "source",
+            "target": "godot"
+          }
+        },
+        "sdk_target": "godot",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/godot#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "godot-gdscript.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-godot --pattern haiven-godot-addon-{version}-source.zip",
+              "cmake -E tar xf haiven-godot-addon-{version}-source.zip"
+            ],
+            "config_keys": [],
+            "docs": "/engines/godot#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "godot-gdscript.install",
+            "title": "Download the addon, which is GDScript source, extract it into the project root, and open the project once so Godot imports it."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine godot-gdscript --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/godot#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "godot-gdscript.configure",
+            "studio": "sdk.config",
+            "title": "Download the Godot config from Studio > SDK and save it as haiven.cfg in the project root; its [haiven] section holds the settings."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine godot-gdscript"
+            ],
+            "config_keys": [],
+            "docs": "/engines/godot#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "godot-gdscript.verify",
+            "title": "Run the scene and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "Godot (GDScript)"
+      },
+      {
+        "config_file": {
+          "format": "godot-cfg",
+          "path": "haiven.cfg",
+          "section": "haiven"
+        },
+        "default_redirect": "http://127.0.0.1:47620/haiven/callback",
+        "id": "godot-dotnet",
+        "install": {
+          "advanced": {
+            "id": "haiven-godot-addon-source",
+            "file": "haiven-godot-addon-{version}-source.zip",
+            "kind": "source",
+            "target": "godot"
+          },
+          "recommended": {
+            "id": "haiven-godot-dotnet",
+            "file": "haiven-godot-dotnet-{version}.tar.gz",
+            "kind": "binary",
+            "target": "godot"
+          }
+        },
+        "sdk_target": "godot",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/godot#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "godot-dotnet.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register the engine's default redirect on it."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-godot --pattern haiven-godot-dotnet-{version}.tar.gz",
+              "cmake -E tar xf haiven-godot-dotnet-{version}.tar.gz",
+              "cmake -E make_directory lib/haiven",
+              "cmake -E copy haiven-godot-dotnet-portable/Haiven.Godot.dll haiven-godot-dotnet-portable/Haiven.Sdk.Core.dll lib/haiven"
+            ],
+            "config_keys": [],
+            "docs": "/engines/godot#install-dotnet",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "godot-dotnet.install",
+            "title": "Download the compiled .NET assemblies, copy them into lib/haiven, and reference Haiven.Godot and Haiven.Sdk.Core from the game's .csproj. The addon source, with its C# side under addons/haiven/dotnet, is the advanced option."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine godot-dotnet --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/godot#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "godot-dotnet.configure",
+            "studio": "sdk.config",
+            "title": "Download the Godot config from Studio > SDK and save it as haiven.cfg in the project root; its [haiven] section holds the settings."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine godot-dotnet"
+            ],
+            "config_keys": [],
+            "docs": "/engines/godot#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "godot-dotnet.verify",
+            "title": "Run the scene and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "Godot (.NET)"
+      },
+      {
+        "config_file": {
+          "format": "json",
+          "path": "haiven.json"
+        },
+        "default_redirect": null,
+        "id": "dotnet",
+        "install": {
+          "recommended": {
+            "id": "haiven-dotnet",
+            "file": "haiven-dotnet-{version}.tar.gz",
+            "kind": "binary",
+            "target": "dotnet"
+          }
+        },
+        "sdk_target": "dotnet",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/dotnet#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "dotnet.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register your host's redirect."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-dotnet --pattern haiven-dotnet-{version}.tar.gz",
+              "tar -xzf haiven-dotnet-{version}.tar.gz",
+              "dotnet add package Haiven.Sdk --version {version} --source ./haiven-dotnet-portable"
+            ],
+            "config_keys": [],
+            "docs": "/engines/dotnet#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "dotnet.install",
+            "title": "Download the compiled NuGet packages, extract them, and add Haiven.Sdk from the extracted folder as a local feed."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine dotnet --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/dotnet#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "dotnet.configure",
+            "studio": "sdk.config",
+            "title": "Download the JSON config from Studio > SDK, save it as haiven.json next to the host, and load it at startup."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine dotnet"
+            ],
+            "config_keys": [],
+            "docs": "/engines/dotnet#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "dotnet.verify",
+            "title": "Run the host and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": ".NET"
+      },
+      {
+        "config_file": {
+          "format": "json",
+          "path": "haiven.json"
+        },
+        "default_redirect": null,
+        "id": "js",
+        "install": {
+          "recommended": {
+            "id": "haiven-sdk-js-source",
+            "file": "haiven-sdk-js-{version}-source.tgz",
+            "kind": "source",
+            "target": "js"
+          }
+        },
+        "sdk_target": "js",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/install/javascript#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "js.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register your page's redirect and web origin."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-js --pattern haiven-sdk-js-{version}-source.tgz",
+              "npm install ./haiven-sdk-js-{version}-source.tgz"
+            ],
+            "config_keys": [],
+            "docs": "/install/javascript#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "js.install",
+            "title": "Download the package and install it with npm."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine js --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/install/javascript#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown"
+            ],
+            "id": "js.configure",
+            "studio": "sdk.config",
+            "title": "Download the JSON config from Studio > SDK, save it as haiven.json, and pass it to the client."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine js"
+            ],
+            "config_keys": [],
+            "docs": "/install/javascript#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "js.verify",
+            "title": "Load the page and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "JavaScript"
+      },
+      {
+        "config_file": {
+          "format": "json",
+          "path": "haiven.json"
+        },
+        "default_redirect": null,
+        "id": "cpp",
+        "install": {
+          "recommended": {
+            "id": "haiven-sdk-cpp-source",
+            "file": "haiven-sdk-cpp-{version}-source.zip",
+            "kind": "source",
+            "target": "cpp"
+          }
+        },
+        "sdk_target": "cpp",
+        "steps": [
+          {
+            "check": "redirect-registered",
+            "commands": [],
+            "config_keys": [],
+            "docs": "/engines/cpp#integration",
+            "guidance": [
+              "sign-in.redirect-not-registered",
+              "sign-in.integration-unknown"
+            ],
+            "id": "cpp.integration",
+            "studio": "sdk.integration",
+            "title": "Add an integration in Studio at https://haiven.gg, and register your host's redirect."
+          },
+          {
+            "check": "sdk-installed",
+            "commands": [
+              "gh release download v{version} --repo haiven-dev/haiven-sdk-cpp --pattern haiven-sdk-cpp-{version}-source.zip",
+              "cmake -E make_directory third_party",
+              "cmake -E chdir third_party cmake -E tar xf ../haiven-sdk-cpp-{version}-source.zip"
+            ],
+            "config_keys": [],
+            "docs": "/engines/cpp#install",
+            "guidance": [
+              "install.sdk-not-installed"
+            ],
+            "id": "cpp.install",
+            "title": "Download the source archive, extract it into third_party, which gives third_party/haiven-sdk-cpp, and add it to your CMake build with add_subdirectory(third_party/haiven-sdk-cpp)."
+          },
+          {
+            "check": "config-valid",
+            "commands": [
+              "haiven setup --engine cpp --config {config_file}"
+            ],
+            "config_keys": [
+              "environment",
+              "integration_id",
+              "redirect_uri"
+            ],
+            "docs": "/engines/cpp#configure",
+            "guidance": [
+              "config.integration-id-missing",
+              "config.environment-unknown",
+              "sign-in.loopback-literal"
+            ],
+            "id": "cpp.configure",
+            "studio": "sdk.config",
+            "title": "Download the JSON config from Studio > SDK, save it as haiven.json next to the host, and load it at startup."
+          },
+          {
+            "check": "first-connection",
+            "commands": [
+              "haiven setup check --online --engine cpp"
+            ],
+            "config_keys": [],
+            "docs": "/engines/cpp#verify",
+            "guidance": [
+              "sign-in.callback-not-delivered",
+              "credential.refused"
+            ],
+            "id": "cpp.verify",
+            "title": "Run the host and sign in; Studio shows the first connection."
+          }
+        ],
+        "title": "C++"
+      }
+    ]
+  }
+}

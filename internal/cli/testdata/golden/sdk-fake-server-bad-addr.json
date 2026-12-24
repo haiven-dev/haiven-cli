@@ -13,6 +13,8 @@
       "fix": "Pick a free --addr, or a writable --record path."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven explain fake-server-unavailable"
+  ],
   "truncated": false
 }

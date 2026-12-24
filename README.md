@@ -6,19 +6,25 @@ result with stable outcome and diagnostic codes.
 
 ## Install or build
 
-After a CLI release is available, run the installer from the matching source
-checkout. Set `CLI_VERSION` to the exact release version without the leading
-`v` for the shell example. The installer
-verifies the archive against the release's `checksums.txt`.
+### Linux and macOS
 
 ```sh
-sh scripts/install.sh --version "$CLI_VERSION"
+curl -fsSL https://raw.githubusercontent.com/haiven-dev/haiven-cli/v0.0.1/scripts/install.sh | sh
 ```
 
+The installer puts `haiven` in `~/.local/bin` by default. If your shell
+cannot find it, add that directory to your `PATH`.
+
+### Windows
+
 ```powershell
-$env:HAIVEN_VERSION = '<cli-version>'
-./scripts/install.ps1
+irm https://raw.githubusercontent.com/haiven-dev/haiven-cli/v0.0.1/scripts/install.ps1 | iex
 ```
+
+Open a new terminal to use the updated user `PATH`. Both installers check
+the downloaded archive against the release's `checksums.txt`.
+
+### From source
 
 With the Go version in `go.mod`, build from this checkout with
 `go build -trimpath -o dist/ ./cmd/haiven`. Run `haiven version` and
@@ -47,6 +53,21 @@ Apply requires a clean Git worktree. After writing the pin, it reports
 `starter-manual-required` and exits 3 while Editor import is pending. Follow the
 steps in the result to import the package and wire your game code. Verify
 with the native Editor and the bundled guide.
+
+## Check your setup
+
+`haiven setup --engine <engine>` lists the setup steps for Unity, Unreal,
+Godot, .NET, JavaScript or C++, with each step's status and commands. Run
+`haiven setup check --project <dir>` in your game project to check that the
+SDK is installed and the config from Studio is valid. Add `--online` to also
+ask Haiven whether the integration accepts your redirect; that is one public
+request with no credentials. When something is wrong, the output says what to
+do next and links the docs page. Run the suggested commands from the project
+directory shown in the output (`data.command_working_directory` in JSON).
+
+`haiven explain <code>` explains an error code from the CLI, the Haiven API
+or an SDK, for example `haiven explain invalid_handoff_request` or
+`haiven explain redirect_uri_localhost`.
 
 ## Open a sample project
 

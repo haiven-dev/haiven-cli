@@ -14,6 +14,8 @@
       "fix": "Retry; if it persists, do not run the download and report it."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven explain pinned-checksum-mismatch"
+  ],
   "truncated": false
 }

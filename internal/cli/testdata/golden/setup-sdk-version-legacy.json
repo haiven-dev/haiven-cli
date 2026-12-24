@@ -1,0 +1,20 @@
+{
+  "schema": "haiven.dev/cli-result/v1",
+  "command": "setup",
+  "ok": false,
+  "code": "usage",
+  "kit_version": "1.2.3",
+  "data": {},
+  "diagnostics": [
+    {
+      "code": "invalid-flag",
+      "severity": "error",
+      "message": "--sdk-version \"0.1.0-preview.1\" was released before the current download names, so the install commands would name files that do not exist",
+      "fix": "Use --sdk-version 0.1.0-preview.2 or newer, or omit it to keep {version} in the commands."
+    }
+  ],
+  "next": [
+    "haiven help setup"
+  ],
+  "truncated": false
+}

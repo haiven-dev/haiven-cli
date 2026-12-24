@@ -9,10 +9,12 @@
     {
       "code": "unknown-schema",
       "severity": "error",
-      "message": "no schema named \"nope\"; known: result, exit-codes, project, bridge-command, fake-server-transcript, api-call, api-list, capabilities, explain, help, schema, sdk-demo-build, sdk-demo-open, sdk-demo-register, sdk-fake-server, sdk-starter-create, sdk-starter-describe, sdk-starter-integrate, sdk-starter-list, sdk-starter-run, sdk-starter-verify, version",
+      "message": "no schema named \"nope\"; known: result, exit-codes, project, bridge-command, fake-server-transcript, api-call, api-list, capabilities, explain, help, schema, sdk-demo-build, sdk-demo-open, sdk-demo-register, sdk-fake-server, sdk-starter-create, sdk-starter-describe, sdk-starter-integrate, sdk-starter-list, sdk-starter-run, sdk-starter-verify, setup, setup-check, version",
       "fix": "Run `haiven capabilities` and read `schemas`."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help schema"
+  ],
   "truncated": false
 }

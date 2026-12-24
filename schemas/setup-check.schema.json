@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:haiven.dev:cli-data:setup-check:v1",
+  "anyOf": [
+    {
+      "type": "object",
+      "maxProperties": 0,
+      "description": "Empty object kept when the command fails before assigning data."
+    },
+    {
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "guidance_digest": {
+          "type": "string",
+          "description": "sha256 digest of the error guidance and setup manifest this CLI embeds."
+        },
+        "project": {
+          "type": "string",
+          "description": "The project directory, relative to the working directory, slash-separated."
+        },
+        "command_working_directory": {
+          "type": "string",
+          "description": "Run steps[].commands and next[] here. This path is relative to the invocation directory when possible and uses forward slashes."
+        },
+        "config_file": {
+          "type": "string",
+          "description": "The game config file read, relative to the working directory, slash-separated."
+        },
+        "online": {
+          "type": "boolean",
+          "description": "True when setup attempted the handoff-config request."
+        },
+        "steps": {
+          "items": {
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable step id; frozen like a code."
+              },
+              "title": {
+                "type": "string",
+                "description": "Prose; free to change."
+              },
+              "check": {
+                "type": "string",
+                "description": "What verifies the step: sdk-installed, config-valid, redirect-registered or first-connection."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "done",
+                  "pending",
+                  "failed",
+                  "skipped"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "offline",
+                  "config-invalid",
+                  "manual",
+                  "not-detectable"
+                ],
+                "description": "Why a step is skipped or still pending: offline needs --online, config-invalid needs a valid config first, manual needs the game to run, not-detectable has no install location to read."
+              },
+              "detail": {
+                "type": "string",
+                "description": "What the check found, such as the installed SDK version."
+              },
+              "commands": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "Commands that perform the step, with known placeholders filled in. {version} stays until --sdk-version is given or an installed SDK names it, and is never filled with a legacy release (legacy_versions in the embedded manifest)."
+              },
+              "config_keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "Config keys the step sets."
+              },
+              "docs_url": {
+                "type": "string"
+              },
+              "guidance_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "description": "Error guidance for what most often goes wrong in this step."
+              }
+            },
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "check",
+              "status",
+              "commands",
+              "config_keys",
+              "docs_url",
+              "guidance_ids"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "required": [
+        "engine",
+        "environment",
+        "guidance_digest",
+        "project",
+        "command_working_directory",
+        "config_file",
+        "online",
+        "steps"
+      ]
+    }
+  ],
+  "title": "haiven setup check data",
+  "description": "Command payload, or an empty object when the command fails before it assigns data. An empty object is not a successful payload."
+}

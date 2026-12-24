@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/haiven-dev/haiven-cli/internal/guidance"
 	"github.com/haiven-dev/haiven-cli/internal/pin"
 	"github.com/haiven-dev/haiven-cli/internal/project"
 	"github.com/haiven-dev/haiven-cli/internal/result"
@@ -19,7 +20,9 @@ func init() {
 		{name: "help", usage: "haiven help [command...]", summary: "Show usage for every command, one command family, or one command.", data: HelpData{}, run: runHelp},
 		{name: "capabilities", usage: "haiven capabilities", summary: "Describe this CLI: commands, schemas, codes, and the project pin. The first call an agent makes.", readsProject: true, data: CapabilitiesData{}, run: runCapabilities},
 		{name: "schema", usage: "haiven schema <name>", summary: "Print a published JSON Schema: result, exit-codes, project, or a command's data.", data: SchemaData{}, run: runSchema},
-		{name: "explain", usage: "haiven explain <code>", summary: "Explain an outcome or diagnostic code and its fix.", data: ExplainData{}, run: runExplain},
+		{name: "explain", usage: "haiven explain <code> [--surface rest|http-status|ws|ws-close|sdk] [--reason reason]", summary: "Explain a CLI outcome or diagnostic code, or an API or SDK error code, and what to do next.", data: ExplainData{}, run: runExplain},
+		{name: "setup", usage: "haiven setup [--engine unity|unreal|godot-gdscript|godot-dotnet|dotnet|js|cpp] [--config file] [--project dir] [--sdk-version version]", summary: "Print the ordered setup steps for an engine with their status; next holds the first open step's command.", data: SetupData{}, run: runSetup},
+		{name: "setup check", usage: "haiven setup check [--project dir] [--engine e] [--config file] [--sdk-version version] [--online]", summary: "Check a game project: SDK installed, config valid, loopback redirect, URLs match the config from Studio at https://haiven.gg. --online makes one public request that proves the integration accepts the redirect.", network: true, data: SetupData{}, run: runSetupCheck},
 		{name: "sdk fake-server", usage: "haiven sdk fake-server [--addr host:port] [--token VALUE:USER[:expired|:invalid]]... [--route type]... [--rate-limited type]... [--deferred type]... [--record file.jsonl] [--ready-file file.json]", summary: "Serve a local model of the gaming WebSocket (/v0/ws) with control levers, until interrupted.", network: true, data: FakeServerData{}, run: runFakeServer},
 		{name: "sdk demo open", usage: "haiven sdk demo open unity-bossroom|unreal-lyra|godot-demo --sdk-root path --sdk-revision commit [--no-editor] [unity-bossroom: [--unity path]] [unity-bossroom development checkout: --api-root path [--dest path] [--backend local-api|wsfixture|auto] [--oauth]] [unreal-lyra: [--engine path] [--dest path] [--content path] [--item code=item]...] [godot-demo: [--godot path]]", summary: "Open a pinned Boss Room, Lyra, or Godot demo in its editor.", network: true, data: DemoOpenData{}, run: runDemoOpen},
 		{name: "sdk demo build", usage: "haiven sdk demo build unity-bossroom|unreal-lyra --sdk-root path --sdk-revision commit --target linux64|win64|osx [--dest path] [--out path] [unity-bossroom: [--unity path] [--timeout seconds]] [unreal-lyra: [--engine path] [--content path] [--item code=item]... [--editor-only]]", summary: "Build Boss Room or Lyra from a development SDK checkout. Use the native editor to build standalone demo checkouts.", network: true, data: DemoBuildData{}, run: runDemoBuild},
@@ -36,6 +39,9 @@ func init() {
 	groups = []group{
 		{name: "api", summary: "Inspect the Haiven HTTP API from a public description. Requests are not sent until a verified contract artifact exists."},
 		{name: "sdk", summary: "Commands for SDK integrators: trusted starters and a local fake of the gaming WebSocket."},
+		// `haiven setup` is also a command: it prints the steps that
+		// `haiven setup check` verifies.
+		{name: "setup", summary: "Set up the Haiven SDK in a game project and check the setup.", command: true},
 	}
 }
 
@@ -69,6 +75,9 @@ func runHelp(c *call) {
 		name := strings.Join(rest, " ")
 		if cmd := lookup(name); cmd != nil {
 			infos = []CommandInfo{infoFor(cmd)}
+			for _, sub := range groupCommands(name) {
+				infos = append(infos, infoFor(lookup(name+" "+sub)))
+			}
 		} else if subs := groupCommands(name); len(subs) > 0 {
 			infos = nil
 			for _, sub := range subs {
@@ -290,44 +299,137 @@ func runSchema(c *call) {
 // ExplainKind says which vocabulary a code belongs to.
 type ExplainKind string
 
-// The closed explain-kind vocabulary.
+// The closed explain-kind vocabulary. api and sdk codes are snake_case (or
+// an HTTP status, or a WebSocket close "<code>:<reason>"); CLI codes are
+// kebab-case, so the two never collide.
 const (
 	ExplainOutcome    ExplainKind = "outcome"
 	ExplainDiagnostic ExplainKind = "diagnostic"
+	ExplainAPI        ExplainKind = "api"
+	ExplainSDK        ExplainKind = "sdk"
 )
+
+// ExplainGuidance is one error-guidance record, with its docs page on the
+// selected environment's docs host.
+type ExplainGuidance struct {
+	ID       string `json:"id" jsonschema_description:"Stable guidance id; never reused or re-pointed."`
+	What     string `json:"what"`
+	Cause    string `json:"cause"`
+	NextStep string `json:"next_step"`
+	DocsURL  string `json:"docs_url"`
+	Action   string `json:"action" jsonschema_description:"fix-config, sign-in-again, retry, report or wait."`
+}
 
 // ExplainData is the data of `haiven explain`.
 type ExplainData struct {
-	Code    string         `json:"code"`
-	Kind    ExplainKind    `json:"kind" jsonschema:"enum=outcome,enum=diagnostic"`
-	Outcome result.Outcome `json:"outcome"`
-	Exit    int            `json:"exit"`
-	Summary string         `json:"summary"`
-	Fix     string         `json:"fix,omitempty"`
+	Code string      `json:"code"`
+	Kind ExplainKind `json:"kind" jsonschema:"enum=outcome,enum=diagnostic,enum=api,enum=sdk"`
+	// Outcome and Exit describe a CLI code; an api or sdk code has neither.
+	Outcome  result.Outcome   `json:"outcome,omitempty"`
+	Exit     *int             `json:"exit,omitempty"`
+	Summary  string           `json:"summary"`
+	Fix      string           `json:"fix,omitempty"`
+	Surfaces []string         `json:"surfaces" jsonschema_description:"Where an api or sdk code appears: rest, http-status, ws, ws-close or sdk. Empty for a CLI code."`
+	Surface  string           `json:"surface,omitempty" jsonschema_description:"The surface whose guidance is shown: --surface, else the first of surfaces."`
+	Reasons  []string         `json:"reasons,omitempty" jsonschema_description:"Reasons the API may add to this code, each with its own guidance; pass --reason to see one."`
+	Guidance *ExplainGuidance `json:"guidance,omitempty" jsonschema_description:"The error guidance for the code. A CLI diagnostic has it only when it maps to a record."`
 }
 
 func runExplain(c *call) {
-	rest, ok := c.parse(c.flags(), 1, 1)
+	fs := c.flags()
+	surface := fs.String("surface", "", "")
+	reason := fs.String("reason", "", "")
+	environment := fs.String("environment", "", "")
+	rest, ok := c.parse(fs, 1, 1)
 	if !ok {
 		return
 	}
+	doc, err := guidance.Load()
+	if err != nil {
+		c.out.Fail(result.DiagInternalError, "embedded guidance: %v", err)
+		return
+	}
+	if *environment == "" {
+		*environment = doc.Manifest.DefaultEnvironment
+	} else if _, ok := doc.Environment(*environment); !ok {
+		c.out.Fail(result.DiagInvalidFlag, "--environment %q is not accepted; download the config from Studio at https://haiven.gg; usage: %s", *environment, c.cmd.usage)
+		return
+	}
+	record := func(id string) *ExplainGuidance {
+		r, ok := doc.Record(id)
+		if !ok {
+			return nil
+		}
+		return &ExplainGuidance{ID: r.ID, What: r.What, Cause: r.Cause, NextStep: r.NextStep, DocsURL: doc.DocsURL(*environment, r.Docs), Action: r.Action}
+	}
 	code := rest[0]
+	exit := func(o result.Outcome) *int { x := int(o.Exit()); return &x }
 	var d ExplainData
 	if x, ok := result.Outcome(code).Explain(); ok {
-		d = ExplainData{Code: code, Kind: ExplainOutcome, Outcome: x.Outcome, Exit: int(x.Outcome.Exit()), Summary: x.Summary, Fix: x.Fix}
+		d = ExplainData{Code: code, Kind: ExplainOutcome, Outcome: x.Outcome, Exit: exit(x.Outcome), Summary: x.Summary, Fix: x.Fix, Surfaces: []string{}}
 	} else if x, ok := result.DiagnosticCode(code).Explain(); ok {
-		d = ExplainData{Code: code, Kind: ExplainDiagnostic, Outcome: x.Outcome, Exit: int(x.Outcome.Exit()), Summary: x.Summary, Fix: x.Fix}
+		d = ExplainData{Code: code, Kind: ExplainDiagnostic, Outcome: x.Outcome, Exit: exit(x.Outcome), Summary: x.Summary, Fix: x.Fix, Surfaces: []string{}}
+		d.Guidance = record(result.DiagnosticCode(code).GuidanceID())
+	} else if mappings := doc.Mappings(code); len(mappings) > 0 {
+		d = ExplainData{Code: code, Kind: ExplainAPI, Surfaces: []string{}}
+		seen := map[string]bool{}
+		for _, s := range guidance.Surfaces {
+			for _, m := range mappings {
+				if m.Surface == s && !seen[s] {
+					seen[s] = true
+					d.Surfaces = append(d.Surfaces, s)
+				}
+			}
+		}
+		if len(d.Surfaces) == 1 && d.Surfaces[0] == "sdk" {
+			d.Kind = ExplainSDK
+		}
+		d.Surface = d.Surfaces[0]
+		if *surface != "" {
+			if !seen[*surface] {
+				c.out.Fail(result.DiagInvalidFlag, "%s does not appear on --surface %q; it appears on: %s", code, *surface, strings.Join(d.Surfaces, ", "))
+				return
+			}
+			d.Surface = *surface
+		}
+		for _, m := range mappings {
+			if m.Surface == d.Surface && m.Reason != "" {
+				d.Reasons = append(d.Reasons, m.Reason)
+			}
+		}
+		d.Guidance = record(doc.Lookup(d.Surface, code, *reason))
+		if d.Guidance != nil {
+			d.Summary, d.Fix = d.Guidance.What, d.Guidance.NextStep
+		}
 	} else {
-		c.out.Fail(result.DiagUnknownCode, "%q is not an outcome or diagnostic code", code)
+		c.out.Fail(result.DiagUnknownCode, "%q is not a CLI outcome or diagnostic code, nor an API or SDK error code this release knows", code)
 		c.out.Next = []string{"haiven capabilities"}
 		return
 	}
 	c.out.Data = d
 	c.human = func(w io.Writer) {
-		fmt.Fprintf(w, "%s (%s): %s\n", d.Code, d.Kind, d.Summary)
-		fmt.Fprintf(w, "outcome: %s, exit %d\n", d.Outcome, d.Exit)
+		label := string(d.Kind)
+		if d.Surface != "" {
+			label = d.Kind.String() + ", " + d.Surface
+		}
+		fmt.Fprintf(w, "%s (%s): %s\n", d.Code, label, d.Summary)
+		if d.Exit != nil {
+			fmt.Fprintf(w, "outcome: %s, exit %d\n", d.Outcome, *d.Exit)
+		}
+		if g := d.Guidance; g != nil && g.Cause != "" {
+			fmt.Fprintf(w, "cause: %s\n", g.Cause)
+		}
 		if d.Fix != "" {
 			fmt.Fprintf(w, "fix: %s\n", d.Fix)
 		}
+		if g := d.Guidance; g != nil && g.DocsURL != "" {
+			fmt.Fprintf(w, "docs: %s\n", g.DocsURL)
+		}
+		if len(d.Reasons) > 0 {
+			fmt.Fprintf(w, "reasons: %s (add --reason <reason>)\n", strings.Join(d.Reasons, ", "))
+		}
 	}
 }
+
+// String returns the kind's wire value.
+func (k ExplainKind) String() string { return string(k) }

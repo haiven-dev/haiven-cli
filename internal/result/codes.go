@@ -180,6 +180,15 @@ const (
 	DiagStarterUnversionedProject   DiagnosticCode = "starter-unversioned-project"
 	DiagStarterLockChanged          DiagnosticCode = "starter-lock-changed"
 	DiagMalformedPathEscape         DiagnosticCode = "malformed-path-escape"
+	DiagSetupConfigMissing          DiagnosticCode = "setup-config-missing"
+	DiagSetupConfigInvalid          DiagnosticCode = "setup-config-invalid"
+	DiagSetupSDKNotInstalled        DiagnosticCode = "setup-sdk-not-installed"
+	DiagSetupSDKVersionUnsupported  DiagnosticCode = "setup-sdk-version-unsupported"
+	DiagSetupRedirectLocalhost      DiagnosticCode = "setup-redirect-localhost"
+	DiagSetupRedirectNotRegistered  DiagnosticCode = "setup-redirect-not-registered"
+	DiagSetupIntegrationUnknown     DiagnosticCode = "setup-integration-unknown"
+	DiagSetupEnvironmentMismatch    DiagnosticCode = "setup-environment-mismatch"
+	DiagSetupEngineUnknown          DiagnosticCode = "setup-engine-unknown"
 )
 
 // Explanation is the deterministic text `haiven explain` prints for a code.
@@ -203,7 +212,7 @@ var diagnostics = []struct {
 	{DiagMissingArgument, Explanation{OutcomeUsage, "A required positional argument is missing.", "Run `haiven help <command>` for the usage line."}},
 	{DiagUnexpectedArgument, Explanation{OutcomeUsage, "The command received more positional arguments than it accepts.", "Run `haiven help <command>` for the usage line."}},
 	{DiagUnknownSchema, Explanation{OutcomeUsage, "`haiven schema` was asked for a schema it does not publish.", "Run `haiven capabilities` and read `schemas`."}},
-	{DiagUnknownCode, Explanation{OutcomeUsage, "`haiven explain` was asked about a code outside the published vocabularies.", "Run `haiven schema result` for the outcome and diagnostic enums."}},
+	{DiagUnknownCode, Explanation{OutcomeUsage, "`haiven explain` was asked about a code outside the published vocabularies: the CLI outcomes and diagnostics, and the API and SDK error codes this release knows.", "Run `haiven capabilities` for the CLI codes; an API or SDK code minted after this release is not known to it."}},
 	{DiagProjectNotFound, Explanation{OutcomeUsage, "No haiven.toml was found in this directory or any parent.", "Run the command inside a Haiven project, or create haiven.toml."}},
 	{DiagInvalidProjectFile, Explanation{OutcomeInvalidManifest, "haiven.toml is not valid TOML or does not match the project schema.", "Fix haiven.toml; `haiven schema project` prints its schema."}},
 	{DiagInvalidVersionPin, Explanation{OutcomeInvalidManifest, "[haiven].version in haiven.toml is not a semantic version.", "Set [haiven].version to MAJOR.MINOR.PATCH, without a leading v."}},
@@ -244,6 +253,38 @@ var diagnostics = []struct {
 	{DiagStarterUnversionedProject, Explanation{OutcomeUsage, "integrate apply refuses a project that is not a Git worktree, because the original files would not be recoverable.", "Commit the project in Git and retry, or pass --preview. This release does not take a backup."}},
 	{DiagStarterLockChanged, Explanation{OutcomeUsage, "The requested starter, recipe identities, or parameters do not match .haiven/starter.lock.json.", "Rerun with the locked starter and parameters. Upgrade and migration are outside this release."}},
 	{DiagMalformedPathEscape, Explanation{OutcomeUsage, "A concrete path segment is not valid percent-encoding.", "Percent-encode the path segment, or pass the decoded value with -p name=value."}},
+	{DiagSetupConfigMissing, Explanation{OutcomeInvalidManifest, "The game config file was not found.", "Download the config for your engine from Studio > SDK into the project as the engine's config file (`haiven setup` prints its path), or pass --config <file>."}},
+	{DiagSetupConfigInvalid, Explanation{OutcomeInvalidManifest, "The game config file is not valid JSON, or a key is missing or malformed.", "Fix the key named in the message; `haiven setup` lists the keys each engine needs."}},
+	{DiagSetupSDKNotInstalled, Explanation{OutcomeToolchainMissing, "The Haiven SDK is not installed in the project.", "Run the install step that `haiven setup` prints for your engine."}},
+	{DiagSetupSDKVersionUnsupported, Explanation{OutcomeToolchainMissing, "The installed Haiven SDK is older than the first release that reads this config.", "Install the current SDK release with the install step that `haiven setup` prints."}},
+	{DiagSetupRedirectLocalhost, Explanation{OutcomeInvalidManifest, "The sign-in redirect is not a literal loopback address such as 127.0.0.1.", "Use the engine's default redirect, for example http://127.0.0.1:47615/haiven/callback for Unity, in the game config and in Studio."}},
+	{DiagSetupRedirectNotRegistered, Explanation{OutcomeAPIError, "Haiven refused the redirect: it is not registered on the integration.", "Add the redirect from the game config in Studio > SDK > Sign-in, then run `haiven setup check --online` again."}},
+	{DiagSetupIntegrationUnknown, Explanation{OutcomeAPIError, "Haiven does not know the integration id in the game config.", "Copy the integration id from Studio > SDK into the game config, then run `haiven setup check --online` again."}},
+	{DiagSetupEnvironmentMismatch, Explanation{OutcomeInvalidManifest, "The config's URLs or integration do not match the config from Studio at https://haiven.gg.", "Download the config again from Studio at https://haiven.gg and remove api_base_url unless you use a mirror."}},
+	{DiagSetupEngineUnknown, Explanation{OutcomeUsage, "The engine is not one the setup manifest covers, or it could not be detected from the project.", "Pass --engine with one of the engines `haiven setup --help` lists."}},
+}
+
+// diagnosticGuidance ties a diagnostic code to the error-guidance record
+// that explains its fix, where one exists.
+var diagnosticGuidance = map[DiagnosticCode]string{
+	DiagSetupSDKNotInstalled:       "install.sdk-not-installed",
+	DiagSetupRedirectLocalhost:     "sign-in.loopback-literal",
+	DiagSetupRedirectNotRegistered: "sign-in.redirect-not-registered",
+	DiagSetupIntegrationUnknown:    "sign-in.integration-unknown",
+	DiagSetupEnvironmentMismatch:   "sign-in.environment-mismatch",
+	DiagAPIUnreachable:             "network.unreachable",
+}
+
+// GuidanceID returns the error-guidance id for a diagnostic code, or "".
+func (c DiagnosticCode) GuidanceID() string { return diagnosticGuidance[c] }
+
+// GuidanceIDs lists every guidance id the diagnostic table names.
+func GuidanceIDs() []string {
+	ids := make([]string, 0, len(diagnosticGuidance))
+	for _, id := range diagnosticGuidance {
+		ids = append(ids, id)
+	}
+	return ids
 }
 
 // outcomeExplanations explains each run outcome.

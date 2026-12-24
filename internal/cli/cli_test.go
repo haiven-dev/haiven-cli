@@ -368,8 +368,8 @@ func TestGroupsAreDeclared(t *testing.T) {
 		if len(groupCommands(g.name)) == 0 {
 			t.Errorf("group %q has no commands", g.name)
 		}
-		if lookup(g.name) != nil {
-			t.Errorf("group %q is also a command", g.name)
+		if lookup(g.name) != nil && !g.command {
+			t.Errorf("group %q is also a command but does not say so", g.name)
 		}
 	}
 	for _, c := range commands {

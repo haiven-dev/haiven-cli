@@ -37,6 +37,10 @@ type Diagnostic struct {
 	Line     int            `json:"line,omitempty" jsonschema:"minimum=1"`
 	Node     string         `json:"node,omitempty" jsonschema_description:"Contract model node, when known."`
 	Fix      string         `json:"fix,omitempty" jsonschema_description:"A command or action that resolves the diagnostic."`
+	// GuidanceID and DocsURL tie the diagnostic to the published error
+	// guidance, the same records the SDKs attach to their errors.
+	GuidanceID string `json:"guidance_id,omitempty" jsonschema_description:"Stable error-guidance id; haiven explain prints the record. Ids are frozen like codes."`
+	DocsURL    string `json:"docs_url,omitempty" jsonschema_description:"Absolute docs page for the fix, on the docs host of the configured environment."`
 }
 
 // New returns an envelope with the given command and outcome. Data defaults
@@ -87,6 +91,30 @@ func (e *Envelope) Fail(code DiagnosticCode, format string, args ...any) {
 	e.Add(Diagnostic{Code: code, Severity: SeverityError, Message: fmt.Sprintf(format, args...)})
 }
 
+// EnsureNext gives a failing envelope a follow-up command when the command
+// set none, so a caller always learns what to run next: help for a usage
+// error, otherwise the explanation of the deciding code.
+func (e *Envelope) EnsureNext() {
+	if e.OK || len(e.Next) > 0 {
+		return
+	}
+	if e.Code == OutcomeUsage {
+		if e.Command == "" || e.Command == "haiven" {
+			e.Next = []string{"haiven help"}
+		} else {
+			e.Next = []string{"haiven help " + e.Command}
+		}
+		return
+	}
+	for _, d := range e.Diagnostics {
+		if d.Severity == SeverityError {
+			e.Next = []string{"haiven explain " + string(d.Code)}
+			return
+		}
+	}
+	e.Next = []string{"haiven explain " + string(e.Code)}
+}
+
 // Exit is the process exit code for this envelope.
 func (e *Envelope) Exit() ExitCode { return e.Code.Exit() }
 
@@ -114,6 +142,9 @@ func (e *Envelope) WriteHuman(w io.Writer) error {
 		b.WriteString("\n")
 		if d.Fix != "" {
 			fmt.Fprintf(&b, "  fix: %s\n", d.Fix)
+		}
+		if d.DocsURL != "" {
+			fmt.Fprintf(&b, "  docs: %s\n", d.DocsURL)
 		}
 	}
 	for _, n := range e.Next {

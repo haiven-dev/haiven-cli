@@ -13,6 +13,8 @@
       "fix": "Run a starter create or integrate operation first."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven help sdk starter verify"
+  ],
   "truncated": false
 }

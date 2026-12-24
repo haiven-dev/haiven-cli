@@ -14,6 +14,8 @@
       "fix": "Point --openapi at the public API description; give each description its own x-haiven-surface."
     }
   ],
-  "next": [],
+  "next": [
+    "haiven explain invalid-openapi"
+  ],
   "truncated": false
 }

@@ -18,8 +18,8 @@
       },
       {
         "name": "explain",
-        "usage": "haiven explain <code>",
-        "summary": "Explain an outcome or diagnostic code and its fix.",
+        "usage": "haiven explain <code> [--surface rest|http-status|ws|ws-close|sdk] [--reason reason]",
+        "summary": "Explain a CLI outcome or diagnostic code, or an API or SDK error code, and what to do next.",
         "network": false,
         "reads_project": false
       },
@@ -34,6 +34,13 @@
         "name": "schema",
         "usage": "haiven schema <name>",
         "summary": "Print a published JSON Schema: result, exit-codes, project, or a command's data.",
+        "network": false,
+        "reads_project": false
+      },
+      {
+        "name": "setup",
+        "usage": "haiven setup [--engine unity|unreal|godot-gdscript|godot-dotnet|dotnet|js|cpp] [--config file] [--project dir] [--sdk-version version]",
+        "summary": "Print the ordered setup steps for an engine with their status; next holds the first open step's command.",
         "network": false,
         "reads_project": false
       },
@@ -139,6 +146,14 @@
         "summary": "Verify locked or native/manual onboarding; pending guide steps are never success.",
         "network": false,
         "reads_project": false
+      },
+      {
+        "name": "setup check",
+        "group": "setup",
+        "usage": "haiven setup check [--project dir] [--engine e] [--config file] [--sdk-version version] [--online]",
+        "summary": "Check a game project: SDK installed, config valid, loopback redirect, URLs match the config from Studio at https://haiven.gg. --online makes one public request that proves the integration accepts the redirect.",
+        "network": true,
+        "reads_project": false
       }
     ],
     "groups": [
@@ -165,6 +180,13 @@
           "sdk starter run",
           "sdk starter verify"
         ]
+      },
+      {
+        "name": "setup",
+        "summary": "Set up the Haiven SDK in a game project and check the setup.",
+        "commands": [
+          "setup check"
+        ]
       }
     ],
     "schemas": [
@@ -189,6 +211,8 @@
       "sdk-starter-list",
       "sdk-starter-run",
       "sdk-starter-verify",
+      "setup",
+      "setup-check",
       "version"
     ],
     "outcomes": [
@@ -249,7 +273,16 @@
       "contract-artifact-unverified",
       "starter-unversioned-project",
       "starter-lock-changed",
-      "malformed-path-escape"
+      "malformed-path-escape",
+      "setup-config-missing",
+      "setup-config-invalid",
+      "setup-sdk-not-installed",
+      "setup-sdk-version-unsupported",
+      "setup-redirect-localhost",
+      "setup-redirect-not-registered",
+      "setup-integration-unknown",
+      "setup-environment-mismatch",
+      "setup-engine-unknown"
     ],
     "exit_codes": [
       {
